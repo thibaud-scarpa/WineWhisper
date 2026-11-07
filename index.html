@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>WineWhisper – Application de gestion de cave à vin sur iPhone</title>
-<meta name="description" content="Gérez votre cave à vin sur iPhone : cave électrique ou étagère en 3D, scan d'étiquette qui remplit la fiche, garde et apogée de chaque bouteille, sommelier IA pour les accords mets et vins. Gratuit, sans compte.">
+<meta name="description" content="Gérez votre cave à vin sur iPhone : cave électrique ou étagère en 3D, scan d'étiquette qui remplit la fiche, garde et apogée de chaque bouteille, sommelier IA pour les accords mets et vins. Gratuit, sans compte. Bientôt sur iPad.">
 <!-- Adresse du site : https://winewhisper.app/ (GitHub Pages, fichier CNAME). La garder identique dans canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt et AIConsent.privacyPolicyURL. -->
 <link rel="canonical" href="https://winewhisper.app/">
 <meta property="og:site_name" content="WineWhisper">
@@ -19,6 +19,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="WineWhisper, application de cave à vin : l'accueil et la cave en 3D sur iPhone">
 <meta name="twitter:card" content="summary_large_image">
+<!-- Bandeau « Ouvrir / Obtenir » de Safari sur iPhone. Même identifiant que les liens App Store de la page (id6738665246). -->
+<meta name="apple-itunes-app" content="app-id=6738665246">
 <script type="application/ld+json">
 {
     "@context": "https://schema.org",
@@ -31,6 +33,7 @@
     "operatingSystem": "iOS 26.1 ou ultérieur",
     "applicationCategory": "LifestyleApplication",
     "inLanguage": "fr",
+    "installUrl": "https://apps.apple.com/fr/app/id6738665246",
     "offers": {
         "@type": "Offer",
         "price": "0",
@@ -149,19 +152,11 @@
     .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
     .hero-icon { width: 72px; height: 72px; border-radius: 17px; box-shadow: var(--shadow); margin-bottom: 26px; }
     .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
-    .button {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 14px 26px;
-        border-radius: 999px;
-        background: var(--accent-strong);
-        color: #fff;
-        font-weight: 600;
-        text-decoration: none;
-    }
-    .button.soon { cursor: default; }
-    .button svg { width: 18px; height: 18px; fill: currentColor; }
+    /* Badge officiel d'Apple, sans retouche : noir en mode clair, blanc en mode sombre ; jamais moins de 40 px de haut. */
+    .store-badge { display: inline-block; line-height: 0; }
+    .store-badge img { height: 54px; width: auto; }
+    /* .center remet les marges à zéro : le badge sous les prix a besoin de son propre espace. */
+    .center.store-cta { margin-top: 44px; }
     .cta small { color: var(--muted); font-size: 0.85em; }
 
     /* Cadre d'iPhone : la capture est posée sur un emplacement réservé, visible tant qu'elle manque. */
@@ -237,6 +232,21 @@
     }
     .film-frame video { display: block; width: 100%; height: 100%; }
     .film .note { text-align: center; font-size: 0.85em; color: rgba(255, 255, 255, 0.55); margin: 18px 0 0; }
+
+    /* Annonce de la version iPad : même bande que le film ; cadre d'iPad posé sur la vraie capture (2752 × 2064). */
+    .tablet {
+        max-width: 880px;
+        margin: 44px auto 0;
+        padding: 14px;
+        border-radius: 38px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tablet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 25px; }
+    @media (max-width: 760px) {
+        .tablet { padding: 8px; border-radius: 22px; }
+        .tablet img { border-radius: 15px; }
+    }
 
     /* Sections de fonctionnalités */
     section { padding: 96px 0; }
@@ -445,13 +455,14 @@
                 <h1><span class="eyebrow">Application de cave à vin pour iPhone</span>Chaque bouteille à son apogée</h1>
                 <p class="lead">Votre cave, en 3D, dans votre poche. Un sommelier qui la connaît par cœur. Et une simple photo pour y ajouter un vin.</p>
                 <div class="cta">
-                    <!-- À remplacer par le lien public TestFlight, puis par le badge officiel App Store à la sortie. -->
-                    <span class="button soon" aria-disabled="true">
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.8-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.6-1-2.6-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>
-                        Bientôt sur l'App Store
-                    </span>
+                    <a class="store-badge" href="https://apps.apple.com/fr/app/id6738665246">
+                        <picture>
+                            <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                            <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger dans l'App Store">
+                        </picture>
+                    </a>
                     <a class="watch" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 6.5 6 3.5-6 3.5z"/></svg>Voir le film (45 s)</a>
-                    <small>iPhone · iOS 26.1 et plus · Gratuit, sans compte, sans publicité · <a href="#grand-cru">Grand Cru</a> en option</small>
+                    <small>iPhone · iOS 26.1 et plus · <a href="#ipad">Bientôt sur iPad</a> · Gratuit, sans compte, sans publicité · <a href="#grand-cru">Grand Cru</a> en option</small>
                 </div>
             </div>
             <div class="reveal">
@@ -533,6 +544,21 @@
                     <figcaption><strong>Étagère</strong><span>Une étagère ouverte : une rangée de bouteilles par étage, jusqu'à 20 de large, goulot devant ou au fond.</span></figcaption>
                 </figure>
             </div>
+        </div>
+    </section>
+
+    <!-- Version iPad en préparation (chantier 1.8). Ne pas annoncer la synchronisation iCloud ni de date tant qu'elles ne sont pas sûres. -->
+    <section id="ipad" class="film">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Bientôt</p>
+                <h2>WineWhisper arrive sur iPad</h2>
+                <p class="lead">Toute votre cave sur le grand écran : la 3D en grand et vos caves à portée de main dans la barre latérale. La version iPad est en préparation. Ce sera la même app : rien à racheter, et Grand Cru vous suivra sur l'iPad avec le même compte App Store.</p>
+            </div>
+            <div class="tablet reveal">
+                <img src="images/ipad-accueil.jpg" width="1376" height="1032" alt="Aperçu de WineWhisper sur iPad : l'accueil avec la barre latérale, la bouteille du jour, la cave en 3D, l'activité récente et les chiffres de la cave" loading="lazy">
+            </div>
+            <p class="note">Aperçu de la version en préparation</p>
         </div>
     </section>
 
@@ -726,7 +752,7 @@
                 <li>
                     <div>
                         <h3>Sauvegardez</h3>
-                        <p><span class="path">Accueil › Administration › Données › Créer une archive,</span> à garder dans Fichiers ou sur votre Mac.</p>
+                        <p><span class="path">Accueil › Réglages › Créer une archive,</span> à garder dans Fichiers ou sur votre Mac.</p>
                     </div>
                 </li>
             </ol>
@@ -750,7 +776,7 @@
                 <figure>
                     <div class="phone small">
                         <div class="screen">
-                            <img src="images/c13-archive.jpg" width="506" height="1100" alt="L'écran Données, avec la création d'une archive" onerror="this.remove()" loading="lazy">
+                            <img src="images/c13-archive.jpg" width="506" height="1100" alt="L'écran Réglages, avec la création d'une archive" onerror="this.remove()" loading="lazy">
                         </div>
                     </div>
                     <figcaption>Sauvegarder</figcaption>
@@ -801,7 +827,15 @@
                 <div class="plan best"><span>Annuel · −27 %</span><strong>34,99 €</strong><span>par an, soit 2,92 € par mois</span></div>
                 <div class="plan"><span>À vie</span><strong>79,99 €</strong><span>une seule fois, sans abonnement</span></div>
             </div>
-            <p class="fine">Prix en France, TVA comprise. Abonnements renouvelés automatiquement, résiliables à tout moment dans les réglages de l'App Store, au plus tard 24 heures avant l'échéance. Vos vins restent sur votre iPhone, avec ou sans Grand Cru.</p>
+            <p class="center reveal store-cta">
+                <a class="store-badge" href="https://apps.apple.com/fr/app/id6738665246">
+                    <picture>
+                        <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger WineWhisper dans l'App Store" loading="lazy">
+                    </picture>
+                </a>
+            </p>
+            <p class="fine">Prix en France, en Belgique et au Luxembourg, TVA comprise ; en Suisse, le prix en francs suisses est indiqué dans l'App Store. Abonnements renouvelés automatiquement, résiliables à tout moment dans les réglages de l'App Store, au plus tard 24 heures avant l'échéance. Vos vins restent sur votre iPhone, avec ou sans Grand Cru.</p>
         </div>
     </section>
 
@@ -834,6 +868,11 @@
                     <p>Votre cave, la 3D, les fiches et les statistiques, oui. Le scan d'étiquette et le Sommelier ont besoin d'une connexion.</p>
                 </details>
                 <details>
+                    <summary>Comment bien scanner une étiquette ?</summary>
+                    <p>Tenez l'iPhone face à l'étiquette, bien éclairée et sans reflet. Dès qu'un cadre vert l'entoure, la photo se prend seule, redressée.</p>
+                    <p>Pour une étiquette qui n'est pas rectangulaire (médaille, forme découpée) ou derrière un verre qui brille, touchez le bouton du viseur, en bas à droite, pour couper la prise automatique. Prenez la photo vous-même, puis placez les quatre coins sur les bords de l'étiquette ; un bouton permet de redresser la photo. Le même recadrage vous est proposé pour une photo choisie dans votre photothèque.</p>
+                </details>
+                <details>
                     <summary>Et si l'IA se trompe sur une étiquette ?</summary>
                     <p>Tout reste modifiable : le nom, le domaine, l'appellation, le millésime, les cépages et la période de garde.</p>
                 </details>
@@ -843,7 +882,15 @@
                 </details>
                 <details>
                     <summary>Comment changer de téléphone ?</summary>
-                    <p>Créez une archive dans Données, puis restaurez-la sur le nouvel iPhone.</p>
+                    <p>Dans Réglages, touchez « Créer une archive », puis restaurez-la sur le nouvel iPhone.</p>
+                </details>
+                <details>
+                    <summary>Une version iPad ?</summary>
+                    <p>Oui, elle est en préparation. Ce sera la même application : vous n'aurez rien à racheter.</p>
+                </details>
+                <details>
+                    <summary>Et sur Android ?</summary>
+                    <p>WineWhisper est réservée à l'iPhone, et bientôt à l'iPad. C'est ce qui nous permet de soigner chaque détail, de la 3D aux gestes.</p>
                 </details>
                 <details>
                     <summary>Une question, une idée ?</summary>
@@ -858,6 +905,7 @@
     <div class="wrap">
         <nav>
             <span>WineWhisper</span>
+            <a href="https://apps.apple.com/fr/app/id6738665246">App Store</a>
             <a href="privacy.html">Politique de confidentialité</a>
             <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
         </nav>
