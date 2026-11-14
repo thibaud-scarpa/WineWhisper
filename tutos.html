@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Tutos vidéo WineWhisper – Prendre en main l'app de cave à vin</title>
+<meta name="description" content="Des tutos vidéo d'une minute pour prendre en main WineWhisper : scanner une étiquette, même récalcitrante, ranger une bouteille dans votre cave 3D, la retrouver et la sortir. D'autres tutos arrivent.">
+<link rel="canonical" href="https://winewhisper.app/tutos.html">
+<meta property="og:site_name" content="WineWhisper">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://winewhisper.app/tutos.html">
+<meta property="og:title" content="Tutos vidéo WineWhisper">
+<meta property="og:description" content="Une minute par geste : scanner, ranger, retrouver et sortir une bouteille avec WineWhisper.">
+<meta property="og:image" content="https://winewhisper.app/video/tutos/tuto-01-ranger-retrouver.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Tuto WineWhisper : ranger et retrouver une bouteille">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6738665246">
+<!-- Un VideoObject par tuto. uploadDate : jour de la mise en ligne de la page. -->
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Ranger et retrouver une bouteille avec WineWhisper",
+    "description": "Tuto en 5 étapes : scanner l'étiquette, ajouter la bouteille à sa cave, la ranger à la place proposée, la retrouver dans la cave 3D, puis la sortir.",
+    "thumbnailUrl": "https://winewhisper.app/video/tutos/tuto-01-ranger-retrouver.jpg",
+    "contentUrl": "https://winewhisper.app/video/tutos/tuto-01-ranger-retrouver.mp4",
+    "uploadDate": "2026-11-14",
+    "duration": "PT54S",
+    "inLanguage": "fr"
+}
+</script>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Scanner une étiquette récalcitrante avec WineWhisper",
+    "description": "Tuto en 4 étapes : la prise automatique ne trouve pas le contour, passer en prise manuelle, recadrer l'étiquette aux quatre coins, puis analyser.",
+    "thumbnailUrl": "https://winewhisper.app/video/tutos/tuto-02-etiquette-recalcitrante.jpg",
+    "contentUrl": "https://winewhisper.app/video/tutos/tuto-02-etiquette-recalcitrante.mp4",
+    "uploadDate": "2026-11-14",
+    "duration": "PT47S",
+    "inLanguage": "fr"
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+    /* Palette et typographie reprises de index.html. */
+    :root {
+        --text: #2b1a1f;
+        --muted: #6b5a5f;
+        --accent: #731424;
+        --background: #fbf8f6;
+        --surface: #ffffff;
+        --cell: #f3ece9;
+        --line: #e6dcd8;
+        --shadow: 0 30px 60px -30px rgba(60, 20, 30, 0.35);
+        --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --text: #f2e9eb;
+            --muted: #b8a7ac;
+            --accent: #f5808f;
+            --background: #1c1316;
+            --surface: #251a1e;
+            --cell: #2a1d21;
+            --line: #3d2a30;
+            --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+        }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre de navigation */
+    .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: color-mix(in srgb, var(--background) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+
+    /* Typographie */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.3em, 5.5vw, 3.6em); line-height: 1.06; margin: 0 0 18px; }
+    h2 { font-size: clamp(1.7em, 3.6vw, 2.3em); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 1.15em; margin: 0 0 6px; }
+    .eyebrow {
+        font: 600 0.78em/1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 14px;
+    }
+    .lead { font-size: 1.2em; color: var(--muted); margin: 0; }
+    .center { text-align: center; max-width: 720px; margin: 0 auto; }
+
+    /* Bande lie-de-vin du film de l'accueil, ici pour l'en-tête et le tuto. */
+    .film {
+        padding: 72px 0 88px;
+        background: radial-gradient(90% 120% at 50% 0%, #6b1424, #2a070e 72%);
+        color: #fbeef0;
+    }
+    .film .eyebrow { color: #f2a7b4; }
+    .film h1, .film h2 { color: #fff; }
+    .film .lead { color: rgba(255, 255, 255, 0.75); }
+    .film-frame {
+        max-width: 960px;
+        margin: 40px auto 0;
+        aspect-ratio: 16 / 9;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #1a0508;
+        box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .film-frame video { display: block; width: 100%; height: 100%; }
+    .film .note { text-align: center; font-size: 0.85em; color: rgba(255, 255, 255, 0.55); margin: 18px 0 0; }
+
+    /* Les étapes du tuto, sous la vidéo : une colonne par étape, quel que soit leur nombre. */
+    .steps { list-style: none; counter-reset: step; padding: 0; margin: 40px auto 0; max-width: 960px;
+        display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
+    .steps li {
+        counter-increment: step;
+        padding: 18px 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .steps li::before {
+        content: counter(step);
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 10px;
+        border-radius: 50%;
+        background: #e9c58f;
+        color: #2a0710;
+        font-weight: 700;
+        font-size: 0.9em;
+    }
+    .steps h3 { color: #fff; }
+    .steps p { margin: 0; font-size: 0.9em; color: rgba(255, 255, 255, 0.7); }
+
+    /* Tutos à venir */
+    section { padding: 88px 0; }
+    .soon { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 20px; margin-top: 44px; }
+    .soon article {
+        padding: 26px 24px;
+        border-radius: 20px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+    }
+    .soon p { margin: 0; color: var(--muted); font-size: 0.95em; }
+    .tag {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--cell);
+        color: var(--accent);
+        font: 600 0.75em/1.4 var(--sans);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    .follow { margin-top: 36px; }
+    .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
+    .store-badge img { height: 54px; width: auto; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 0.88em; text-align: center; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+    footer .health { font-style: italic; margin-top: 18px; }
+
+    /* Apparition au défilement, seulement si JavaScript tourne et sans réduction des animations. */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+        .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 900px) {
+        .steps { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
+        .soon { grid-auto-flow: row; grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+        .nav ul { gap: 16px; }
+        .steps { grid-template-columns: 1fr; }
+        section, .film { padding: 64px 0; }
+    }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="./"><img src="images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
+        <ul>
+            <li><a href="./">Accueil</a></li>
+            <li><a href="tutos.html" aria-current="page">Tutos</a></li>
+            <li><a href="./#faq">Questions</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- Tuto 1 (Docs/marketing/tutos-site/01-parcours-bouteille/web, recopié dans video/tutos/) -->
+    <section class="film" aria-labelledby="tuto-01">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Tutos vidéo · Une minute par geste</p>
+                <h1>Prendre WineWhisper en main</h1>
+                <p class="lead">Des vidéos courtes, avec le son et sous-titrées, pour apprendre l'app geste par geste. On commence par le parcours complet d'une bouteille.</p>
+            </div>
+            <div class="center reveal" style="margin-top: 56px;">
+                <p class="eyebrow">Tuto 1 · 54 secondes</p>
+                <h2 id="tuto-01">Ranger et retrouver une bouteille</h2>
+            </div>
+            <div class="film-frame reveal">
+                <video controls playsinline preload="none" width="1920" height="1080"
+                       poster="video/tutos/tuto-01-ranger-retrouver.jpg"
+                       aria-label="Tuto WineWhisper : ranger et retrouver une bouteille, 54 secondes">
+                    <source src="video/tutos/tuto-01-ranger-retrouver.mp4" type="video/mp4">
+                    <track kind="subtitles" src="video/tutos/tuto-01-ranger-retrouver.fr.vtt" srclang="fr" label="Français">
+                    <a href="video/tutos/tuto-01-ranger-retrouver.mp4">Voir le tuto (MP4, 5 Mo)</a>
+                </video>
+            </div>
+            <p class="note">Avec le son · Sous-titres disponibles dans le lecteur</p>
+            <ol class="steps reveal">
+                <li><h3>Scanner</h3><p>Une photo de l'étiquette, et la fiche du vin se remplit.</p></li>
+                <li><h3>Ajouter</h3><p>Prix, quantité, lieu d'achat et cave.</p></li>
+                <li><h3>Ranger</h3><p>La place proposée, à côté des vins de la même appellation.</p></li>
+                <li><h3>Retrouver</h3><p>Depuis la fiche, la cave 3D plonge jusqu'à la bouteille.</p></li>
+                <li><h3>Sortir</h3><p>Un geste, et le stock est à jour.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Tuto 2 (Docs/marketing/tutos-site/02-etiquette-recalcitrante/web, recopié dans video/tutos/) -->
+    <section class="film" aria-labelledby="tuto-02">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Tuto 2 · 47 secondes</p>
+                <h2 id="tuto-02">Une étiquette qui résiste au scan</h2>
+            </div>
+            <div class="film-frame reveal">
+                <video controls playsinline preload="none" width="1920" height="1080"
+                       poster="video/tutos/tuto-02-etiquette-recalcitrante.jpg"
+                       aria-label="Tuto WineWhisper : scanner une étiquette récalcitrante, 47 secondes">
+                    <source src="video/tutos/tuto-02-etiquette-recalcitrante.mp4" type="video/mp4">
+                    <track kind="subtitles" src="video/tutos/tuto-02-etiquette-recalcitrante.fr.vtt" srclang="fr" label="Français">
+                    <a href="video/tutos/tuto-02-etiquette-recalcitrante.mp4">Voir le tuto (MP4, 5 Mo)</a>
+                </video>
+            </div>
+            <p class="note">Avec le son · Sous-titres disponibles dans le lecteur</p>
+            <ol class="steps reveal">
+                <li><h3>Viser</h3><p>Étiquette découpée ou médaille : la prise automatique ne trouve pas le contour.</p></li>
+                <li><h3>Passer en manuel</h3><p>Le bouton viseur, en bas à droite, puis le déclencheur.</p></li>
+                <li><h3>Recadrer</h3><p>Les quatre coins sur les bords de l'étiquette, avec la loupe ; redresser si besoin.</p></li>
+                <li><h3>Analyser</h3><p>Le vin est reconnu ; il reste à confirmer le millésime.</p></li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- Tutos à venir : remplacer une carte par une nouvelle bande .film à chaque tuto publié. -->
+    <section>
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">À venir</p>
+                <h2>D'autres tutos arrivent</h2>
+                <p class="lead">Un nouveau tuto régulièrement, pour aller plus loin avec votre cave.</p>
+            </div>
+            <div class="soon reveal">
+                <article>
+                    <span class="tag">Bientôt</span>
+                    <h3>Reproduire sa cave en 2 minutes</h3>
+                    <p>Type de cave, étagères, bouteilles par rangée : votre cave à l'identique, en 3D.</p>
+                </article>
+                <article>
+                    <span class="tag">Bientôt</span>
+                    <h3>Les bouteilles prêtes à boire</h3>
+                    <p>Filtrer la cave 3D pour voir d'un coup d'œil celles à ouvrir en premier.</p>
+                </article>
+            </div>
+            <div class="center follow reveal">
+                <p>Les tutos paraissent d'abord sur Instagram : <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a>.</p>
+                <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_tutos&amp;mt=8">
+                    <picture>
+                        <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger dans l'App Store">
+                    </picture>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <nav>
+            <span>WineWhisper</span>
+            <a href="./">Accueil</a>
+            <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_tutos&amp;mt=8">App Store</a>
+            <a href="privacy.html">Politique de confidentialité</a>
+            <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
+        </nav>
+        <div>© 2026 Thibaud Scarpa</div>
+        <p class="health">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    </div>
+</footer>
+
+<script>
+    // Fait apparaître les blocs au défilement ; sans IntersectionObserver, tout reste visible.
+    (function () {
+        var blocks = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+            blocks.forEach(function (block) { block.classList.add("visible"); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        blocks.forEach(function (block) { observer.observe(block); });
+    })();
+</script>
+</body>
+</html>
