@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>WineWhisper – Application de gestion de cave à vin sur iPhone</title>
-<meta name="description" content="Gérez votre cave à vin sur iPhone : cave électrique ou étagère en 3D, scan d'étiquette qui remplit la fiche, garde et apogée de chaque bouteille, sommelier IA pour les accords mets et vins. Gratuit, sans compte. Bientôt sur iPad.">
+<title>WineWhisper – Application de gestion de cave à vin sur iPhone et iPad</title>
+<meta name="description" content="Gérez votre cave à vin sur iPhone et iPad : cave électrique ou étagère en 3D, scan d'étiquette qui remplit la fiche, garde et apogée de chaque bouteille, sommelier IA pour les accords mets et vins. Gratuit, sans compte.">
 <!-- Adresse du site : https://winewhisper.app/ (GitHub Pages, fichier CNAME). La garder identique dans canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt et AIConsent.privacyPolicyURL. -->
 <link rel="canonical" href="https://winewhisper.app/">
 <meta property="og:site_name" content="WineWhisper">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://winewhisper.app/">
-<meta property="og:title" content="WineWhisper – Application de cave à vin sur iPhone">
+<meta property="og:title" content="WineWhisper – Application de cave à vin sur iPhone et iPad">
 <meta property="og:description" content="Votre cave en 3D, un sommelier qui la connaît par cœur, et une simple photo pour y ajouter un vin.">
 <meta property="og:image" content="https://winewhisper.app/images/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -27,10 +27,10 @@
     "@type": "MobileApplication",
     "name": "WineWhisper",
     "alternateName": "WineWhisper – Cave à vin",
-    "description": "Application de gestion de cave à vin sur iPhone : cave en 3D, scan d'étiquette, garde des vins et sommelier IA pour les accords mets et vins.",
+    "description": "Application de gestion de cave à vin sur iPhone et iPad : cave en 3D, scan d'étiquette, garde des vins et sommelier IA pour les accords mets et vins.",
     "url": "https://winewhisper.app/",
     "image": "https://winewhisper.app/images/partage.jpg",
-    "operatingSystem": "iOS 26.1 ou ultérieur",
+    "operatingSystem": "iOS 26.1, iPadOS 26.1 ou ultérieur",
     "applicationCategory": "LifestyleApplication",
     "inLanguage": "fr",
     "installUrl": "https://apps.apple.com/fr/app/id6738665246",
@@ -233,7 +233,8 @@
     .film-frame video { display: block; width: 100%; height: 100%; }
     .film .note { text-align: center; font-size: 0.85em; color: rgba(255, 255, 255, 0.55); margin: 18px 0 0; }
 
-    /* Annonce de la version iPad : même bande que le film ; cadre d'iPad posé sur la vraie capture (2752 × 2064). */
+    /* Version iPad : même bande que le film ; cadre d'iPad posé sur les captures de l'iPad Pro 13 pouces,
+       barre d'état retirée (2752 × 1992, réduites à 1376 × 996). */
     .tablet {
         max-width: 880px;
         margin: 44px auto 0;
@@ -242,10 +243,20 @@
         background: linear-gradient(145deg, #3a3034, #151012);
         box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     }
-    .tablet img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 25px; }
+    .tablet img { display: block; width: 100%; height: auto; aspect-ratio: 1376 / 996; border-radius: 25px; }
+    .tablets { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1040px; margin: 64px auto 0; }
+    .tablets figure { margin: 0; min-width: 0; }
+    .tablets .tablet { margin: 0; padding: 10px; border-radius: 28px; }
+    .tablets .tablet img { border-radius: 19px; }
+    .tablets figcaption { margin-top: 18px; text-align: center; }
+    .tablets figcaption strong { display: block; font-family: var(--serif); font-size: 1.15em; color: #fff; }
+    .tablets figcaption span { color: rgba(255, 255, 255, 0.7); font-size: 0.92em; }
     @media (max-width: 760px) {
         .tablet { padding: 8px; border-radius: 22px; }
         .tablet img { border-radius: 15px; }
+        .tablets { grid-template-columns: 1fr; gap: 40px; }
+        .tablets .tablet { padding: 8px; border-radius: 22px; }
+        .tablets .tablet img { border-radius: 15px; }
     }
 
     /* Sections de fonctionnalités */
@@ -453,7 +464,7 @@
         <div class="wrap">
             <div class="reveal">
                 <img class="hero-icon" src="images/icon.jpg" width="512" height="512" alt="Icône de WineWhisper">
-                <h1><span class="eyebrow">Application de cave à vin pour iPhone</span>Chaque bouteille à son apogée</h1>
+                <h1><span class="eyebrow">Application de cave à vin pour iPhone et iPad</span>Chaque bouteille à son apogée</h1>
                 <p class="lead">Votre cave, en 3D, dans votre poche. Un sommelier qui la connaît par cœur. Et une simple photo pour y ajouter un vin.</p>
                 <div class="cta">
                     <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_vitrine&amp;mt=8">
@@ -463,7 +474,7 @@
                         </picture>
                     </a>
                     <a class="watch" href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 6.5 6 3.5-6 3.5z"/></svg>Voir le film (45 s)</a>
-                    <small>iPhone · iOS 26.1 et plus · <a href="#ipad">Bientôt sur iPad</a> · Gratuit, sans compte, sans publicité · <a href="#grand-cru">Grand Cru</a> en option</small>
+                    <small>iPhone et <a href="#ipad">iPad</a> · iOS et iPadOS 26.1 et plus · Gratuit, sans compte, sans publicité · <a href="#grand-cru">Grand Cru</a> en option</small>
                 </div>
             </div>
             <div class="reveal">
@@ -548,18 +559,27 @@
         </div>
     </section>
 
-    <!-- Version iPad en préparation (chantier 1.8). Synchronisation iCloud publiée en 1.7.6 (21/12/2026) ; ne pas annoncer de date pour l'iPad tant qu'elle n'est pas sûre. -->
+    <!-- Version iPad (1.8), en ligne sur l'App Store depuis le 23/12/2026. Captures : Docs/captures-ecran/ipad (i5, i1, i3). -->
     <section id="ipad" class="film">
         <div class="wrap">
             <div class="center reveal">
-                <p class="eyebrow">Bientôt</p>
-                <h2>WineWhisper arrive sur iPad</h2>
-                <p class="lead">Toute votre cave sur le grand écran : la 3D en grand et vos caves à portée de main dans la barre latérale. La version iPad est en préparation. Ce sera la même app : rien à racheter, et Grand Cru vous suivra sur l'iPad avec le même compte App Store.</p>
+                <p class="eyebrow">Nouveau sur iPad</p>
+                <h2>Votre cave en grand</h2>
+                <p class="lead">Une nouvelle interface entièrement pensée pour l'iPad, pour une expérience encore plus immersive. Parcourez vos vins comme jamais auparavant. C'est la même app : rien à racheter, Grand Cru vous suit avec le même compte App Store, et votre cave arrive d'elle-même par iCloud.</p>
             </div>
             <div class="tablet reveal">
-                <img src="images/ipad-accueil.jpg" width="1376" height="1032" alt="Aperçu de WineWhisper sur iPad : l'accueil avec la barre latérale, la bouteille du jour, la cave en 3D, l'activité récente et les chiffres de la cave" loading="lazy">
+                <img src="images/ipad-accueil.jpg" width="1376" height="996" alt="WineWhisper sur iPad : l'accueil avec la barre latérale, la bouteille du jour, la cave en 3D, l'activité récente et les chiffres de la cave" loading="lazy">
             </div>
-            <p class="note">Aperçu de la version en préparation</p>
+            <div class="tablets reveal">
+                <figure>
+                    <div class="tablet"><img src="images/ipad-cave-3d.jpg" width="1376" height="996" alt="La cave en 3D sur tout l'écran de l'iPad, une bouteille sortie au premier plan, étiquette lisible" loading="lazy"></div>
+                    <figcaption><strong>La 3D sur tout l'écran</strong><span>Vos caves dans la barre latérale, la bouteille choisie au premier plan.</span></figcaption>
+                </figure>
+                <figure>
+                    <div class="tablet"><img src="images/ipad-liste-fiche.jpg" width="1376" height="996" alt="La liste des vins à gauche et la fiche du vin choisi à droite, avec sa courbe de garde" loading="lazy"></div>
+                    <figcaption><strong>La liste et la fiche côte à côte</strong><span>Passez d'un vin à l'autre sans quitter la liste.</span></figcaption>
+                </figure>
+            </div>
         </div>
     </section>
 
@@ -862,7 +882,7 @@
                     <p>Rien n'est supprimé ni caché. Les fiches déjà remplies le restent, et vos caves restent visibles en 3D : vous pouvez toujours y retrouver une bouteille et la sortir. Seul le rangement de nouvelles bouteilles revient à la limite gratuite.</p>
                 </details>
                 <details>
-                    <summary>J'ai déjà payé sur un autre iPhone.</summary>
+                    <summary>J'ai déjà payé sur un autre appareil.</summary>
                     <p>Dans l'écran Grand Cru, touchez « Restaurer les achats » avec le même compte App Store.</p>
                 </details>
                 <details>
@@ -892,11 +912,11 @@
                 </details>
                 <details>
                     <summary>Une version iPad ?</summary>
-                    <p>Oui, elle est en préparation. Ce sera la même application : vous n'aurez rien à racheter.</p>
+                    <p>Oui. C'est la même application : installez-la sur l'iPad avec le même compte App Store, vous n'avez rien à racheter, et votre cave arrive d'elle-même par iCloud.</p>
                 </details>
                 <details>
                     <summary>Et sur Android ?</summary>
-                    <p>WineWhisper est réservée à l'iPhone, et bientôt à l'iPad. C'est ce qui nous permet de soigner chaque détail, de la 3D aux gestes.</p>
+                    <p>WineWhisper est réservée à l'iPhone et à l'iPad. C'est ce qui nous permet de soigner chaque détail, de la 3D aux gestes.</p>
                 </details>
                 <details>
                     <summary>Une question, une idée ?</summary>
