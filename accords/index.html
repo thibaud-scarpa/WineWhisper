@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Accords mets et vins : quel vin avec votre plat ? | WineWhisper</title>
+<meta name="description" content="Quel vin servir avec une raclette, du foie gras, des sushis ou du chocolat ? Les accords mets et vins expliqués, et les appellations à essayer.">
+<link rel="canonical" href="https://winewhisper.app/accords/">
+<meta property="og:site_name" content="WineWhisper">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://winewhisper.app/accords/">
+<meta property="og:title" content="Accords mets et vins : quel vin avec votre plat ?">
+<meta property="og:description" content="Quel vin servir avec une raclette, du foie gras, des sushis ou du chocolat ? Les accords mets et vins expliqués, et les appellations à essayer.">
+<meta property="og:image" content="https://winewhisper.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WineWhisper, application de cave à vin : l'accueil et la cave en 3D sur iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6738665246">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Accords mets et vins : quel vin avec votre plat ?",
+    "url": "https://winewhisper.app/accords/",
+    "inLanguage": "fr",
+    "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" }
+}
+</script>
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+    /* Palette et typographie reprises de index.html et comparatif.html. */
+    :root {
+        --text: #2b1a1f;
+        --muted: #6b5a5f;
+        --accent: #731424;
+        --background: #fbf8f6;
+        --surface: #ffffff;
+        --cell: #f3ece9;
+        --line: #e6dcd8;
+        --glow: rgba(115, 20, 36, 0.10);
+        --shadow: 0 30px 60px -30px rgba(60, 20, 30, 0.35);
+        --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --text: #f2e9eb;
+            --muted: #b8a7ac;
+            --accent: #f5808f;
+            --background: #1c1316;
+            --surface: #251a1e;
+            --cell: #2a1d21;
+            --line: #3d2a30;
+            --glow: rgba(245, 128, 143, 0.10);
+            --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+        }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre de navigation */
+    .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: color-mix(in srgb, var(--background) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+
+    /* Typographie */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.1em, 5vw, 3.2em); line-height: 1.08; margin: 0 0 18px; }
+    h2 { font-size: clamp(1.6em, 3.4vw, 2.2em); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 1.15em; margin: 0 0 6px; }
+    h1 em, h2 em { font-style: italic; color: var(--accent); }
+    .eyebrow {
+        font: 600 0.78em/1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 14px;
+    }
+    .lead { font-size: 1.15em; color: var(--muted); margin: 0; }
+    .center { text-align: center; max-width: 760px; margin: 0 auto; }
+    section { padding: 80px 0; }
+    section.alt { background: var(--cell); }
+
+    /* En-tête : texte et capture côte à côte. */
+    .hero {
+        padding: 72px 0 64px;
+        background:
+            radial-gradient(60% 70% at 85% 30%, var(--glow), transparent 70%),
+            radial-gradient(40% 50% at 10% 90%, var(--glow), transparent 70%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .hero .wrap > * { min-width: 0; }
+
+    /* Fonction : texte et capture, en alternance. */
+    .feature { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .feature + .feature { margin-top: 80px; }
+    .feature.flip > :first-child { order: 2; }
+    .feature > * { min-width: 0; }
+    /* Bloc sans capture : texte centré, points sur trois colonnes. */
+    .feature.solo { grid-template-columns: 1fr; max-width: 960px; margin-left: auto; margin-right: auto; }
+    .feature.solo h3 { text-align: center; }
+    .feature.solo .points { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature p { margin: 0 0 14px; }
+    .points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+    .points li { padding-left: 16px; border-left: 3px solid var(--line); }
+    .points strong { display: block; font-family: var(--serif); }
+    .points span { color: var(--muted); font-size: 0.95em; }
+    .shot { margin: 0; }
+    .shot figcaption { margin-top: 14px; text-align: center; font: italic 0.92em/1.4 var(--serif); color: var(--muted); }
+    .shot figcaption strong { font-style: normal; color: var(--accent); font-family: var(--sans); font-size: 0.82em; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+    /* Cadre d'iPhone, repris de index.html. */
+    .phone {
+        position: relative;
+        width: min(280px, 100%);
+        margin: 0 auto;
+        border-radius: 44px;
+        padding: 10px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .phone .screen { position: relative; width: 100%; aspect-ratio: 1206 / 2622; border-radius: 35px; overflow: hidden; background: var(--cell); }
+    .phone .screen::before {
+        /* Dynamic Island */
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 32%;
+        height: 24px;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        background: #000;
+        z-index: 2;
+    }
+    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Cadre d'iPad, paysage. */
+    .tablet {
+        border-radius: 28px;
+        padding: 12px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tablet img { border-radius: 17px; width: 100%; }
+
+    /* Deux captures côte à côte (types de cave). */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 44px; }
+    .pair figure { margin: 0; }
+    .pair figcaption { margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.93em; }
+    .pair figcaption strong { display: block; font-family: var(--serif); color: var(--text); font-size: 1.1em; }
+
+    /* Tutos vidéo : vignettes qui mènent à la page des tutos. */
+    .tutos { list-style: none; padding: 0; margin: 40px auto 0; max-width: 960px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tutos a { display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; height: 100%; }
+    .tutos a:hover { border-color: var(--accent); }
+    .tutos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tutos span { display: block; padding: 14px 16px; font-family: var(--serif); font-weight: 600; }
+
+    /* Questions */
+    .faq { max-width: 760px; margin: 40px auto 0; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 16px 4px; }
+    .faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+    .faq p { color: var(--muted); margin: 8px 0 0; }
+
+    /* Accords : la réponse en tête, les vins à essayer en cartes. */
+    .answer { max-width: 760px; margin: 28px auto 0; padding: 22px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 18px; font-size: 1.08em; text-align: left; }
+    .answer strong { color: var(--accent); }
+    .byline { margin: 18px 0 0; font-size: 0.9em; color: var(--muted); }
+    .prose { max-width: 760px; margin: 0 auto; }
+    .prose p { margin: 0 0 16px; }
+    .cards { list-style: none; padding: 0; margin: 40px auto 0; max-width: 960px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cards li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+    .cards li.red { border-left: 4px solid var(--accent); }
+    .cards strong { display: block; font-family: var(--serif); font-size: 1.08em; }
+    .cards em { display: block; font-style: normal; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 2px 0 6px; }
+    .cards span { color: var(--muted); font-size: 0.93em; }
+    .avoid { max-width: 760px; margin: 28px auto 0; padding: 18px 22px; border-radius: 18px; background: var(--cell); color: var(--muted); }
+    .avoid strong { color: var(--text); }
+    .breadcrumb { font-size: 0.85em; color: var(--muted); margin: 0 0 18px; }
+    .breadcrumb a { color: var(--muted); }
+    /* Page d'accueil des accords : un plat par carte, par famille. */
+    .dishes { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .dishes a { display: flex; flex-direction: column; justify-content: center; min-height: 72px; padding: 14px 18px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; color: var(--text); }
+    .dishes a:hover { border-color: var(--accent); }
+    .dishes a strong { font-family: var(--serif); font-size: 1.08em; }
+    .dishes a span { font-size: 0.88em; color: var(--muted); }
+    .family + .family { margin-top: 48px; }
+    .family h2 { font-size: 1.4em; }
+    .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
+    .store-badge img { height: 54px; width: auto; }
+    .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 0.88em; text-align: center; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+    footer .health { font-style: italic; margin-top: 18px; }
+
+    /* Apparition au défilement, seulement si JavaScript tourne et sans réduction des animations. */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 760px) {
+        section, .hero { padding: 60px 0; }
+        .hero .wrap, .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
+        .feature.flip > :first-child { order: 0; }
+        .phone { width: min(240px, 80%); }
+        .pair { gap: 20px; }
+        .tutos, .feature.solo .points, .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+        .nav ul { gap: 16px; }
+        /* Le logo ramène déjà à l'accueil. */
+        .nav ul .optional { display: none; }
+    }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="../"><img src="../images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
+        <ul>
+            <li class="optional"><a href="../">Accueil</a></li>
+            <li><a href="./" aria-current="page">Accords</a></li>
+            <li><a href="../comparatif.html">Comparatif</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <div class="hero" style="padding-bottom: 40px;">
+        <div class="wrap" style="display: block;">
+            <div class="center reveal">
+                <p class="eyebrow">Accords mets et vins</p>
+                <h1>Quel vin avec <em>votre plat ?</em></h1>
+                <p class="lead">Pour chaque plat, le profil de vin qui lui va, les appellations à essayer, ce qu'il vaut mieux éviter, et pourquoi. Le Sommelier de WineWhisper suit les mêmes principes pour choisir dans votre cave.</p>
+                <p class="byline">Par Thibaud Scarpa, créateur de WineWhisper, diplômé du WSET niveau 3.</p>
+            </div>
+        </div>
+    </div>
+
+    <section style="padding-top: 24px;">
+        <div class="wrap">
+
+            <div class="family reveal">
+                <h2>Spécialités de montagne</h2>
+                <ul class="dishes">
+                    <li><a href="quel-vin-avec-une-raclette.html"><strong>Raclette</strong><span>Blanc de Savoie ou du Valais</span></a></li>
+                    <li><a href="quel-vin-avec-une-fondue-savoyarde.html"><strong>Fondue savoyarde</strong><span>Blanc de Savoie ou de Suisse</span></a></li>
+                    <li><a href="quel-vin-avec-une-tartiflette.html"><strong>Tartiflette</strong><span>Blanc de Savoie</span></a></li>
+                </ul>
+            </div>
+
+            <div class="family reveal">
+                <h2>Fêtes et repas de fête</h2>
+                <ul class="dishes">
+                    <li><a href="quel-vin-avec-le-foie-gras.html"><strong>Foie gras</strong><span>Liquoreux, Sud-Ouest ou Alsace</span></a></li>
+                    <li><a href="quel-vin-avec-des-fruits-de-mer.html"><strong>Fruits de mer et huîtres</strong><span>Muscadet, Chablis ou Picpoul</span></a></li>
+                    <li><a href="quel-vin-avec-du-homard.html"><strong>Homard et Saint-Jacques</strong><span>Un grand vin blanc</span></a></li>
+                    <li><a href="quel-vin-avec-un-plateau-de-fromages.html"><strong>Plateau de fromages</strong><span>Le blanc sec, plus souvent que le rouge</span></a></li>
+                </ul>
+            </div>
+
+            <div class="family reveal">
+                <h2>Plats mijotés</h2>
+                <ul class="dishes">
+                    <li><a href="quel-vin-avec-un-boeuf-bourguignon.html"><strong>Bœuf bourguignon</strong><span>Bourgogne rouge</span></a></li>
+                </ul>
+            </div>
+
+            <div class="family reveal">
+                <h2>Desserts</h2>
+                <ul class="dishes">
+                    <li><a href="quel-vin-avec-du-chocolat.html"><strong>Chocolat</strong><span>Un vin doux intense</span></a></li>
+                </ul>
+            </div>
+
+            <div class="family reveal">
+                <h2>Cuisines du monde</h2>
+                <ul class="dishes">
+                    <li><a href="quel-vin-avec-des-sushis.html"><strong>Sushis et poisson cru</strong><span>Un blanc vif</span></a></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="alt" aria-labelledby="regle">
+        <div class="wrap">
+            <div class="prose reveal">
+                <p class="eyebrow">La règle à retenir</p>
+                <h2 id="regle">Le plat change le vin, <em>plus que l'inverse</em></h2>
+                <p>Un accord se joue d'abord sur la structure, avant les arômes. Le sucre et l'umami d'un plat durcissent le vin : il paraît plus amer, plus acide. Le sel et l'acidité l'adoucissent. Le gras appelle un vin vif, qui rafraîchit la bouche.</p>
+                <p>C'est pourquoi un dessert demande un vin au moins aussi sucré que lui, et pourquoi un poisson gras s'entend mal avec un rouge. Le reste est affaire de goût : l'accord parfait, valable pour tous, n'existe pas.</p>
+            </div>
+            <p class="center reveal">
+                <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_accords&amp;mt=8">
+                    <picture>
+                        <source srcset="../images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="../images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger WineWhisper dans l'App Store" loading="lazy">
+                    </picture>
+                </a>
+            </p>
+            <p class="center" style="margin-top: 12px; color: var(--muted); font-size: 0.9em;">Le Sommelier de WineWhisper choisit parmi vos bouteilles, pour n'importe quel plat écrit en toutes lettres.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <nav>
+            <span>WineWhisper</span>
+            <a href="../">Accueil</a>
+            <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_accords&amp;mt=8">App Store</a>
+            <a href="./">Accords mets et vins</a>
+            <a href="../cave-3d.html">La cave en 3D</a>
+            <a href="../scanner-etiquette-vin.html">Scanner une étiquette</a>
+            <a href="../tutos.html">Tutos vidéo</a>
+            <a href="../pourquoi.html">Pourquoi j'ai fait WineWhisper</a>
+            <a href="../comparatif.html">Comparatif des apps de cave</a>
+            <a href="../privacy.html">Politique de confidentialité</a>
+        </nav>
+        <div>© 2026 Thibaud Scarpa</div>
+        <p class="health">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    </div>
+</footer>
+
+<script>
+    // Fait apparaître les blocs au défilement ; sans IntersectionObserver, tout reste visible.
+    (function () {
+        var blocks = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+            blocks.forEach(function (block) { block.classList.add("visible"); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        blocks.forEach(function (block) { observer.observe(block); });
+    })();
+</script>
+</body>
+</html>
