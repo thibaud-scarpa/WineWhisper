@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>WineWhisper – Application de gestion de cave à vin sur iPhone et iPad</title>
-<meta name="description" content="Gérez votre cave à vin sur iPhone et iPad : cave électrique ou étagère en 3D, scan d'étiquette qui remplit la fiche, garde et apogée de chaque bouteille, sommelier IA pour les accords mets et vins. Gratuit, sans compte.">
+<meta name="description" content="Votre cave à vin sur iPhone et iPad : cave 3D, scan d'étiquette qui remplit la fiche, apogée de chaque bouteille et sommelier IA. Gratuit, sans compte.">
 <!-- Adresse du site : https://winewhisper.app/ (GitHub Pages, fichier CNAME). La garder identique dans canonical, og:url, og:image, JSON-LD, sitemap.xml, robots.txt et AIConsent.privacyPolicyURL. -->
 <link rel="canonical" href="https://winewhisper.app/">
 <meta property="og:site_name" content="WineWhisper">
@@ -122,6 +122,8 @@
     .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
     .nav ul a { color: var(--muted); text-decoration: none; }
     .nav ul a:hover { color: var(--text); }
+    /* Neuf liens ne tiennent pas sur un iPad en portrait : les sections de la page restent accessibles en défilant. */
+    @media (max-width: 1060px) { .nav ul .optional { display: none; } }
     @media (max-width: 720px) { .nav ul { display: none; } }
 
     /* Typographie */
@@ -450,10 +452,11 @@
             <li><a href="#cave">Cave 3D</a></li>
             <li><a href="#sommelier">Sommelier</a></li>
             <li><a href="#scan">Scan</a></li>
-            <li><a href="#grand-cru">Grand Cru</a></li>
-            <li><a href="#prise-en-main">Prise en main</a></li>
+            <li class="optional"><a href="#grand-cru">Grand Cru</a></li>
+            <li class="optional"><a href="#prise-en-main">Prise en main</a></li>
             <li><a href="tutos.html">Tutos</a></li>
             <li><a href="pourquoi.html">L'histoire</a></li>
+            <li><a href="comparatif.html">Comparatif</a></li>
             <li><a href="#faq">Questions</a></li>
         </ul>
     </div>
@@ -935,6 +938,7 @@
             <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_vitrine&amp;mt=8">App Store</a>
             <a href="tutos.html">Tutos vidéo</a>
             <a href="pourquoi.html">Pourquoi j'ai fait WineWhisper</a>
+            <a href="comparatif.html">Comparatif des apps de cave</a>
             <a href="privacy.html">Politique de confidentialité</a>
             <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
         </nav>

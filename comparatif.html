@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>WineWhisper face à Vivino, Oeni, Viniou et Ploc : un comparatif honnête</title>
+<meta name="description" content="Quelle app de cave à vin choisir ? WineWhisper face à Vivino, Oeni, Viniou et Ploc : ce que chacune fait, et ne fait pas. Un comparatif honnête.">
+<link rel="canonical" href="https://winewhisper.app/comparatif.html">
+<meta property="og:site_name" content="WineWhisper">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://winewhisper.app/comparatif.html">
+<meta property="og:title" content="WineWhisper face à ses concurrents, un comparatif honnête">
+<meta property="og:description" content="Vivino, Oeni, Viniou, Ploc et WineWhisper : ce que fait chaque application de cave à vin, et ce qu'elle ne fait pas.">
+<meta property="og:image" content="https://winewhisper.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WineWhisper, application de cave à vin : l'accueil et la cave en 3D sur iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6738665246">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "WineWhisper face à ses concurrents, un comparatif honnête",
+    "url": "https://winewhisper.app/comparatif.html",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "image": "https://winewhisper.app/images/partage.jpg",
+    "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" }
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+    /* Palette et typographie reprises de index.html. */
+    :root {
+        --text: #2b1a1f;
+        --muted: #6b5a5f;
+        --accent: #731424;
+        --background: #fbf8f6;
+        --surface: #ffffff;
+        --cell: #f3ece9;
+        --line: #e6dcd8;
+        --glow: rgba(115, 20, 36, 0.10);
+        --yes: #2f6b3a;
+        --shadow: 0 30px 60px -30px rgba(60, 20, 30, 0.35);
+        --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --text: #f2e9eb;
+            --muted: #b8a7ac;
+            --accent: #f5808f;
+            --background: #1c1316;
+            --surface: #251a1e;
+            --cell: #2a1d21;
+            --line: #3d2a30;
+            --glow: rgba(245, 128, 143, 0.10);
+            --yes: #8fd19a;
+            --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+        }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre de navigation */
+    .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: color-mix(in srgb, var(--background) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+
+    /* Typographie */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.1em, 5vw, 3.2em); line-height: 1.08; margin: 0 0 18px; }
+    h2 { font-size: clamp(1.6em, 3.4vw, 2.2em); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 1.15em; margin: 0 0 6px; }
+    h1 em, h2 em { font-style: italic; color: var(--accent); }
+    .eyebrow {
+        font: 600 0.78em/1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 14px;
+    }
+    .lead { font-size: 1.15em; color: var(--muted); margin: 0; }
+    .center { text-align: center; max-width: 760px; margin: 0 auto; }
+    section { padding: 80px 0; }
+    section.alt { background: var(--cell); }
+
+    /* En-tête */
+    .hero {
+        padding: 72px 0 64px;
+        background:
+            radial-gradient(60% 70% at 85% 30%, var(--glow), transparent 70%),
+            radial-gradient(40% 50% at 10% 90%, var(--glow), transparent 70%);
+    }
+    .disclosure { max-width: 760px; margin: 22px auto 0; font-size: 0.95em; color: var(--muted); }
+
+    /* L'essentiel, une ligne par application. */
+    .summary {
+        max-width: 860px;
+        margin: 44px auto 0;
+        padding: 26px 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+    }
+    .summary h2 { font-size: 1.25em; margin-bottom: 12px; }
+    .summary ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .summary li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; }
+    .summary li strong { font-family: var(--serif); }
+    .summary li.ours { padding-top: 10px; border-top: 1px solid var(--line); }
+    .summary li.ours strong { color: var(--accent); }
+
+    /* Tableau comparatif : défile horizontalement sur mobile, la première colonne reste visible. */
+    .table-scroll {
+        margin-top: 44px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--surface);
+        -webkit-overflow-scrolling: touch;
+    }
+    .compare { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 0.9em; line-height: 1.45; }
+    .compare th, .compare td { padding: 13px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .compare tbody tr:last-child > * { border-bottom: 0; }
+    .compare thead th { font: 600 1em/1.2 var(--serif); background: var(--cell); white-space: nowrap; }
+    .compare thead th.ours { color: var(--accent); }
+    .compare tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: 170px;
+        background: var(--surface);
+        font-weight: 600;
+        box-shadow: 1px 0 0 var(--line);
+    }
+    .compare thead th:first-child { position: sticky; left: 0; z-index: 2; box-shadow: 1px 0 0 var(--line); }
+    .compare td.ours { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+    .compare td { color: var(--muted); }
+    /* Le mot qui ouvre la cellule (Oui, Non, Partiel) porte la couleur ; le texte reste lisible sans elle. */
+    .y, .n, .p { font-weight: 600; }
+    .y { color: var(--yes); }
+    .n { color: var(--accent); }
+    .p { color: var(--text); }
+    .table-note { font-size: 0.85em; color: var(--muted); margin: 14px 4px 0; }
+
+    /* Ce que WineWhisper fait autrement : texte et capture, en alternance. */
+    .feature { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .feature + .feature { margin-top: 80px; }
+    .feature.flip > :first-child { order: 2; }
+    .feature > * { min-width: 0; }
+    .feature p { margin: 0 0 14px; }
+    .feature .vs { font-size: 0.93em; color: var(--muted); border-left: 3px solid var(--line); padding-left: 14px; }
+    .shot { margin: 0; }
+    .shot figcaption { margin-top: 14px; text-align: center; font: italic 0.92em/1.4 var(--serif); color: var(--muted); }
+    .shot figcaption strong { font-style: normal; color: var(--accent); font-family: var(--sans); font-size: 0.82em; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+    /* Cadre d'iPhone, repris de index.html. */
+    .phone {
+        position: relative;
+        width: min(280px, 100%);
+        margin: 0 auto;
+        border-radius: 44px;
+        padding: 10px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .phone .screen { position: relative; width: 100%; aspect-ratio: 1206 / 2622; border-radius: 35px; overflow: hidden; background: var(--cell); }
+    .phone .screen::before {
+        /* Dynamic Island */
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 32%;
+        height: 24px;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        background: #000;
+        z-index: 2;
+    }
+    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Cadre d'iPad, paysage. */
+    .tablet {
+        border-radius: 28px;
+        padding: 12px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tablet img { border-radius: 17px; width: 100%; }
+
+    /* Ce que WineWhisper ne fait pas */
+    .limits { list-style: none; padding: 0; margin: 40px auto 0; max-width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    /* Nombre impair de cartes : la dernière prend toute la largeur. */
+    .limits li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .limits li { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+    .limits strong { display: block; font-family: var(--serif); font-size: 1.05em; margin-bottom: 4px; }
+    .limits span { color: var(--muted); font-size: 0.93em; }
+
+    /* Laquelle choisir ? */
+    .choose { list-style: none; padding: 0; margin: 40px auto 0; max-width: 860px; display: grid; gap: 12px; }
+    .choose li { display: grid; grid-template-columns: 1fr 150px; gap: 20px; align-items: center; padding: 18px 22px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
+    .choose li b { font-family: var(--serif); font-size: 1.1em; text-align: right; }
+    .choose li.ours { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .choose li.ours b { color: var(--accent); }
+    .together { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
+
+    .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
+    .store-badge img { height: 54px; width: auto; }
+
+    /* Méthode et sources */
+    .method { max-width: 860px; margin: 0 auto; font-size: 0.88em; color: var(--muted); }
+    .method h2 { font-size: 1.3em; color: var(--text); }
+    .method ul { padding-left: 18px; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 0.88em; text-align: center; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+    footer .health { font-style: italic; margin-top: 18px; }
+
+    /* Apparition au défilement, seulement si JavaScript tourne et sans réduction des animations. */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 760px) {
+        section, .hero { padding: 60px 0; }
+        .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
+        .feature.flip > :first-child { order: 0; }
+        .phone { width: min(240px, 80%); }
+        .limits { grid-template-columns: 1fr; }
+        .summary li { grid-template-columns: 1fr; gap: 0; }
+        .choose li { grid-template-columns: 1fr; gap: 4px; }
+        .choose li b { text-align: left; }
+        .compare tbody th { width: 120px; }
+    }
+    @media (max-width: 560px) {
+        .nav ul { gap: 16px; }
+        /* Le logo ramène déjà à l'accueil. */
+        .nav ul .optional { display: none; }
+    }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="./"><img src="images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
+        <ul>
+            <li class="optional"><a href="./">Accueil</a></li>
+            <li><a href="pourquoi.html">L'histoire</a></li>
+            <li><a href="comparatif.html" aria-current="page">Comparatif</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- Relevé du 29/12/2026 : fiches App Store françaises et sites des éditeurs (sources en bas de page). À revoir à chaque nouvelle version des concurrents. -->
+    <div class="hero">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Comparatif · Décembre 2026</p>
+                <h1>WineWhisper face à ses concurrents, <em>un comparatif honnête</em></h1>
+                <p class="lead">Vivino, Oeni, Viniou, Ploc et WineWhisper : ce que fait chacune, ce que WineWhisper ne fait pas, et pour qui elle est faite.</p>
+                <p class="disclosure">Ce comparatif est écrit par le créateur de WineWhisper. Pour qu'il reste juste, chaque fonction a été relevée le 29 décembre 2026 sur la fiche App Store et le site de chaque application, et les sources sont en bas de page. Une erreur ? <a href="mailto:winewhisperhome@gmail.com">Écrivez-moi</a>, je corrige.</p>
+            </div>
+            <div class="summary reveal">
+                <h2>L'essentiel</h2>
+                <ul>
+                    <li><strong>Vivino</strong><span>Pour découvrir, noter et acheter du vin : la plus grande communauté du monde.</span></li>
+                    <li><strong>Oeni</strong><span>Une gestion de cave très complète, avec une cote des vins mise à jour chaque mois.</span></li>
+                    <li><strong>Viniou</strong><span>Une cave 3D gratuite et sans limite, sur téléphone et ordinateur, avec une communauté.</span></li>
+                    <li><strong>Ploc</strong><span>Gratuite et simple, avec un plan de cave en 2D.</span></li>
+                    <li class="ours"><strong>WineWhisper</strong><span>Sans compte, sans publicité, sans pistage. Une photo remplit toute la fiche, la cave est en 3D réaliste, avec la photo de vos propres étiquettes posée sur les bouteilles, et le Sommelier choisit dans votre cave. Sur iPhone et iPad.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Le tableau -->
+    <section aria-labelledby="tableau">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Fonction par fonction</p>
+                <h2 id="tableau">Le tableau comparatif</h2>
+            </div>
+            <div class="table-scroll reveal" role="region" aria-labelledby="tableau" tabindex="0">
+                <table class="compare">
+                    <thead>
+                        <tr>
+                            <th scope="col"><span class="visually-hidden">Fonction</span></th>
+                            <th scope="col" class="ours">WineWhisper</th>
+                            <th scope="col">Vivino</th>
+                            <th scope="col">Oeni</th>
+                            <th scope="col">Viniou</th>
+                            <th scope="col">Ploc</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Compte, publicité, pistage</th>
+                            <td class="ours"><span class="y">Aucun</span> compte, aucune publicité, aucun pistage</td>
+                            <td><span class="p">Pistage</span> déclaré</td>
+                            <td><span class="p">Pistage</span> déclaré</td>
+                            <td><span class="p">Compte</span> et pistage déclaré</td>
+                            <td><span class="p">Publicité</span> dans l'app</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Appareils</th>
+                            <td class="ours">iPhone, et iPad avec une interface redessinée pour son écran, synchronisés par iCloud</td>
+                            <td>iPhone, Android, web</td>
+                            <td>iPhone, iPad, Android, web</td>
+                            <td>iPhone, iPad, Android, web</td>
+                            <td>iPhone, iPad, Android</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Langues</th>
+                            <td class="ours">Français</td>
+                            <td>14 langues</td>
+                            <td>15 langues</td>
+                            <td>Français</td>
+                            <td>6 langues</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Ajouter un vin en photo</th>
+                            <td class="ours"><span class="y">Oui</span>, l'IA lit l'étiquette et remplit toute la fiche, sans dépendre d'une base</td>
+                            <td><span class="y">Oui</span>, base de 16 millions de vins</td>
+                            <td><span class="y">Oui</span>, base de 500 000 vins</td>
+                            <td><span class="y">Oui</span></td>
+                            <td><span class="p">En bêta</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Cave en 3D</th>
+                            <td class="ours"><span class="y">Oui</span>, réaliste : la photo de vos propres étiquettes posée sur les bouteilles ; zoom au doigt sur chaque étagère</td>
+                            <td>—</td>
+                            <td><span class="y">Oui</span></td>
+                            <td><span class="y">Oui</span>, gratuite et sans limite</td>
+                            <td><span class="p">Plan en 2D</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Retrouver une bouteille</th>
+                            <td class="ours"><span class="y">Oui</span>, la 3D plonge jusqu'à elle : étagère, place, couche</td>
+                            <td>—</td>
+                            <td><span class="y">Oui</span></td>
+                            <td><span class="y">Oui</span>, casier, rangée, emplacement</td>
+                            <td><span class="p">Sur le plan</span> en 2D</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Place proposée au rangement</th>
+                            <td class="ours"><span class="y">Oui</span>, à côté du même vin ou du même domaine</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                            <td>—</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Garde et apogée</th>
+                            <td class="ours"><span class="y">Oui</span>, courbe réglable millésime par millésime ; l'accueil montre les bouteilles à boire</td>
+                            <td><span class="y">Oui</span>, fenêtre de dégustation</td>
+                            <td><span class="y">Oui</span>, avec Oeni Plus</td>
+                            <td><span class="y">Oui</span>, avec Premium</td>
+                            <td><span class="p">Tri par apogée</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Accords mets et vins</th>
+                            <td class="ours"><span class="y">Oui</span>, n'importe quel plat en toutes lettres ; le choix se fait dans votre cave, expliqué</td>
+                            <td><span class="y">Oui</span>, suggestions générales</td>
+                            <td><span class="y">Oui</span>, 5 400 accords, filtrés sur votre cave</td>
+                            <td><span class="y">Oui</span>, selon le repas, avec Premium</td>
+                            <td><span class="p">Filtre par accord</span>, IA « POP »</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Notes de la communauté</th>
+                            <td class="ours"><span class="p">Non, par choix</span> : l'app se consacre à votre cave</td>
+                            <td><span class="y">Oui</span>, la plus grande</td>
+                            <td><span class="y">Oui</span>, avec des critiques</td>
+                            <td><span class="y">Oui</span>, avis et partages</td>
+                            <td><span class="p">Communauté</span>, carnet de dégustation</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Acheter du vin</th>
+                            <td class="ours"><span class="n">Non</span></td>
+                            <td><span class="y">Oui</span>, boutique intégrée</td>
+                            <td>—</td>
+                            <td><span class="p">Aide à l'achat</span></td>
+                            <td><span class="p">Liens vers des marchands</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Valeur de la cave</th>
+                            <td class="ours"><span class="p">Prix d'achat</span>, par choix (voir plus bas)</td>
+                            <td>—</td>
+                            <td><span class="y">Oui</span>, cote mensuelle</td>
+                            <td><span class="y">Oui</span>, avec Premium</td>
+                            <td><span class="y">Oui</span>, estimation</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Import d'un tableur ou d'une autre app</th>
+                            <td class="ours"><span class="p">Bientôt</span>, depuis Vivino</td>
+                            <td>—</td>
+                            <td><span class="y">Oui</span>, Excel</td>
+                            <td><span class="y">Oui</span>, Excel</td>
+                            <td><span class="y">Oui</span>, Vivino, Excel</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Scans en version gratuite</th>
+                            <td class="ours"><span class="p">10 scans offerts</span>, chacun remplissant toute la fiche (garde, accords, dégustation) ; un scan raté n'est pas décompté. Ensuite, la saisie manuelle reste possible sans limite ; scans illimités avec Grand Cru</td>
+                            <td><span class="y">Sans plafond annoncé</span> ; le scan de plusieurs bouteilles à la fois est réservé au Premium</td>
+                            <td>Non précisé par l'éditeur</td>
+                            <td><span class="y">Sans plafond annoncé</span> ; garde, prix et accords à débloquer par jetons (20 offerts) ou avec Premium</td>
+                            <td><span class="p">En bêta</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Prix</th>
+                            <td class="ours">Gratuit ; Grand Cru à 3,99 €/mois, 34,99 €/an ou 79,99 € à vie</td>
+                            <td>Gratuit ; Premium à 4,99 €/mois ou 47,90 €/an</td>
+                            <td>Gratuit ; Oeni Plus à 8,99 €/mois, ou de 29,99 à 79,99 €/an selon l'offre</td>
+                            <td>Gratuit ; Premium à 4,99 €/mois ou 44,99 €/an</td>
+                            <td>Gratuit</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="table-note">« — » : fonction non mentionnée sur la fiche App Store ni sur le site de l'éditeur. « Pistage déclaré » : l'éditeur indique, dans la section « Confidentialité de l'app » de l'App Store, des données utilisées pour suivre l'utilisateur sur d'autres apps et sites. Prix de l'App Store français, TVA comprise.</p>
+        </div>
+    </section>
+
+    <!-- Ce que WineWhisper fait autrement -->
+    <section class="alt" aria-labelledby="autrement">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Ses points forts</p>
+                <h2 id="autrement">Ce que WineWhisper <em>fait autrement</em></h2>
+            </div>
+
+            <div class="feature reveal" style="margin-top: 56px;">
+                <div>
+                    <h3>Votre cave en 3D, comme si vous étiez devant</h3>
+                    <p>Vous décrivez vos étagères une fois, et WineWhisper reconstruit votre cave en 3D réaliste. La photo de vos propres étiquettes, prise au scan, est posée sur les bouteilles. Pas une image de catalogue : votre bouteille, telle qu'elle est dans votre cave.</p>
+                    <p>Pincez l'écran pour zoomer sur une étagère, passez de l'une à l'autre : vous parcourez votre cave comme si vous étiez devant. Pour retrouver une bouteille, la 3D plonge jusqu'à elle et indique l'étagère, la place et la couche. Pour ranger un carton, elle propose la place, à côté du même vin ou du même domaine.</p>
+                    <p class="vs">Oeni et Viniou ont aussi une cave 3D, et celle de Viniou est gratuite sans limite. Dans WineWhisper, la 3D gratuite accueille 24 bouteilles ; Grand Cru la rend illimitée.</p>
+                </div>
+                <figure class="shot">
+                    <div class="phone"><div class="screen">
+                        <img src="images/c3-bouteille-retrouvee.jpg" width="506" height="1100" loading="lazy" alt="La cave 3D de WineWhisper : une bouteille mise en évidence, étagère 6, place 8, devant, couche du haut ; les autres bouteilles sont estompées">
+                    </div></div>
+                    <figcaption><strong>Dans WineWhisper</strong>La bouteille retrouvée : étagère 6, place 8.</figcaption>
+                </figure>
+            </div>
+
+            <div class="feature flip reveal">
+                <div>
+                    <h3>Une photo, et toute la fiche se remplit</h3>
+                    <p>L'IA lit l'étiquette, puis remplit le domaine, l'appellation, le millésime, les cépages, les notes de dégustation, la température de service et la période de garde.</p>
+                    <p>Elle ne dépend pas d'une base de vins : un vin confidentiel, absent des grandes bases, est reconnu comme un grand cru classé. Tout reste modifiable.</p>
+                    <p class="vs">Vivino, Oeni et Ploc s'appuient sur une base : très rapide pour un vin connu, plus incertain pour une petite cuvée.</p>
+                </div>
+                <figure class="shot">
+                    <div class="phone"><div class="screen">
+                        <img src="images/c7-scan.jpg" width="506" height="1100" loading="lazy" alt="Le scan d'une étiquette dans WineWhisper : Château Cantenac Brown 2016, Margaux, avec les notes de dégustation et les cépages remplis par l'IA">
+                    </div></div>
+                    <figcaption><strong>Dans WineWhisper</strong>Château Cantenac Brown 2016, fiche remplie en une photo.</figcaption>
+                </figure>
+            </div>
+
+            <div class="feature reveal">
+                <div>
+                    <h3>Un sommelier qui choisit dans votre cave</h3>
+                    <p>Écrivez votre plat en toutes lettres, « daube provençale » ou « curry de légumes ». Le Sommelier choisit parmi vos bouteilles et explique pourquoi, en privilégiant celles qui sont à leur meilleur.</p>
+                    <p>Il juge le vin, pas son prix, avec des repères que j'ai établis à partir de ma formation au WSET : réputation des appellations, accords régionaux, moment de la bouteille.</p>
+                    <p class="vs">Oeni propose 5 400 accords filtrés sur votre cave, Viniou des suggestions selon le repas avec Premium.</p>
+                </div>
+                <figure class="shot">
+                    <div class="phone"><div class="screen">
+                        <img src="images/c6-sommelier-choix.jpg" width="506" height="1100" loading="lazy" alt="Le choix du Sommelier de WineWhisper pour une daube provençale : Château Vignelaure 2014, à son meilleur, avec l'explication de l'accord">
+                    </div></div>
+                    <figcaption><strong>Dans WineWhisper</strong>Pour une daube, un Coteaux d'Aix-en-Provence 2014.</figcaption>
+                </figure>
+            </div>
+
+            <div class="feature flip reveal">
+                <div>
+                    <h3>Conçue pour l'iPhone et l'iPad : un choix</h3>
+                    <p>WineWhisper n'existe pas sur Android ni sur le web, et c'est délibéré. Conçue pour l'écosystème Apple, elle s'appuie sur ses technologies : la technologie Apple Vision repère l'étiquette, la cadre et la redresse avant la lecture par l'IA, la 3D reste fluide, et VoiceOver, le mode sombre et les grandes tailles de texte sont pris en charge.</p>
+                    <p>Et votre cave vous suit par iCloud : une bouteille ajoutée sur l'iPhone apparaît sur l'iPad, sans compte à créer. Vos données restent sur vos appareils et dans votre iCloud ; je n'y ai pas accès.</p>
+                </div>
+                <figure class="shot">
+                    <div class="tablet">
+                        <img src="images/ipad-liste-fiche.jpg" width="1376" height="996" loading="lazy" alt="WineWhisper sur iPad : la liste des vins à gauche et la fiche du vin choisi à droite, avec sa courbe de garde">
+                    </div>
+                    <figcaption><strong>Dans WineWhisper</strong>La liste et la fiche côte à côte, synchronisées avec l'iPhone.</figcaption>
+                </figure>
+            </div>
+
+            <!-- Version iPad (1.8, 23/12/2026) : Docs/produit/v1.8-ipad/refabrication-ipad.md. -->
+            <div class="feature reveal">
+                <div>
+                    <h3>Vous avez un iPad ? Profitez de votre cave en 3D, en grand</h3>
+                    <p>WineWhisper n'a pas simplement été agrandie : son interface a été redessinée pour l'écran de l'iPad. La cave 3D occupe tout l'écran, et la bouteille que vous cherchez sort de son étagère, étiquette lisible.</p>
+                    <p>Une barre latérale mène à chaque cave, la liste et la fiche du vin s'affichent côte à côte, et les bouteilles du sas se rangent d'un glisser-déposer. C'est la même app : rien à racheter, et votre cave arrive d'elle-même par iCloud.</p>
+                </div>
+                <figure class="shot">
+                    <div class="tablet">
+                        <img src="images/ipad-cave-3d.jpg" width="1376" height="996" loading="lazy" alt="La cave 3D de WineWhisper sur tout l'écran de l'iPad, une bouteille sortie au premier plan, étiquette lisible">
+                    </div>
+                    <figcaption><strong>Dans WineWhisper</strong>La cave sur tout l'écran de l'iPad.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ce que WineWhisper ne fait pas -->
+    <section aria-labelledby="limites">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">En toute franchise</p>
+                <h2 id="limites">Ce que WineWhisper <em>ne fait pas</em></h2>
+                <p class="lead">Mieux vaut le savoir avant de saisir toute sa cave.</p>
+            </div>
+            <ul class="limits reveal">
+                <li><strong>Pas d'Android ni de web</strong><span>Un choix : l'app est conçue pour l'écosystème Apple, dont elle utilise les technologies pour détecter les étiquettes et synchroniser vos appareils par iCloud. Si vous êtes sur Android ou voulez votre cave sur un ordinateur, regardez plutôt Oeni ou Viniou.</span></li>
+                <li><strong>Pas de communauté ni de boutique</strong><span>WineWhisper sert à gérer votre cave, pas à suivre celle des autres : ni fil d'actualité, ni notes d'inconnus, ni achat de vin. L'app reste simple et centrée sur vos bouteilles. Pour l'avis des autres amateurs, Vivino reste la référence.</span></li>
+                <li><strong>Pas de cote de revente, par choix</strong><span>Il n'existe pas de cote officielle du vin. Les applications affichent surtout des prix de marchands, qui ne disent pas ce qu'un particulier toucherait en revendant : aux enchères, il faut retirer la commission du vendeur (13 % HT chez iDealwine), et seuls les vins qui s'y échangent ont une cote fiable. WineWhisper suit ce que vous avez payé : un chiffre exact.</span></li>
+                <li><strong>Pas encore d'import</strong><span>L'import de sa cave Vivino arrive dans une prochaine version. En attendant, vos vins s'ajoutent par photo ou à la main, et une archive permet de sauvegarder et de restaurer sa cave.</span></li>
+                <li><strong>En français seulement</strong><span>Vivino, Oeni et Ploc parlent plusieurs langues.</span></li>
+                <li><strong>Une app jeune, qui avance avec vous</strong><span>Sortie le 7 novembre 2026, elle évolue de version en version selon les retours de ceux qui l'utilisent : la version iPad et la synchronisation iCloud sont arrivées en décembre, l'import Vivino suit.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Laquelle choisir ? -->
+    <section class="alt" aria-labelledby="choisir">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Pour qui</p>
+                <h2 id="choisir">Laquelle choisir ?</h2>
+            </div>
+            <ul class="choose reveal">
+                <li><span>Vous voulez savoir ce que les autres pensent d'un vin, au restaurant ou chez le caviste, et en acheter en ligne.</span><b>Vivino</b></li>
+                <li><span>Vous suivez la valeur de vos vins, ou vous êtes sur Android, ou vous voulez l'app dans une autre langue.</span><b>Oeni</b></li>
+                <li><span>Vous avez une grande cave à mettre en 3D sans payer, sur ordinateur aussi, et vous aimez partager avec vos amis.</span><b>Viniou</b></li>
+                <li><span>Vous voulez une liste simple et gratuite, avec un plan de cave.</span><b>Ploc</b></li>
+                <li class="ours"><span>Vous êtes sur iPhone ou iPad, vous voulez voir votre cave telle qu'elle est, et en grand sur l'iPad, retrouver une bouteille en un geste, ajouter un vin d'une photo et savoir quoi ouvrir ce soir, sans créer de compte.</span><b>WineWhisper</b></li>
+            </ul>
+            <p class="together reveal">Rien n'empêche d'en garder deux : Vivino pour découvrir au restaurant, WineWhisper pour tenir sa cave.</p>
+            <p class="center reveal">
+                <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_comparatif&amp;mt=8">
+                    <picture>
+                        <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger WineWhisper dans l'App Store">
+                    </picture>
+                </a>
+            </p>
+            <p class="center" style="margin-top: 12px; color: var(--muted); font-size: 0.9em;">Gratuit, sans compte, sans publicité.</p>
+        </div>
+    </section>
+
+    <!-- Méthode et sources -->
+    <section aria-labelledby="methode">
+        <div class="wrap method">
+            <h2 id="methode">Méthode et sources</h2>
+            <p>Relevé du 29 décembre 2026, sur les fiches de l'App Store français (description, achats intégrés, section « Confidentialité de l'app ») et sur les sites des éditeurs. Les fonctions évoluent vite : si l'une de ces applications a changé, <a href="mailto:winewhisperhome@gmail.com">dites-le-moi</a> et je mets la page à jour.</p>
+            <ul>
+                <li>Vivino : <a href="https://apps.apple.com/fr/app/id414461255">fiche App Store</a>, <a href="https://www.vivino.com/">vivino.com</a></li>
+                <li>Oeni : <a href="https://apps.apple.com/fr/app/id6445827140">fiche App Store</a>, <a href="https://oeni.app/">oeni.app</a></li>
+                <li>Viniou : <a href="https://apps.apple.com/fr/app/id6479719969">fiche App Store</a>, <a href="https://www.viniou.fr/questions-frequentes">questions fréquentes</a></li>
+                <li>Ploc : <a href="https://apps.apple.com/fr/app/id1156928592">fiche App Store</a>, <a href="https://www.ploc.co/">ploc.co</a></li>
+                <li>Version gratuite : <a href="https://www.viniou.com/price">tarifs de Viniou</a>, <a href="https://oeni.app/faq">FAQ d'Oeni</a>, <a href="https://www.vinabox.fr/gestion-cave-a-vin/application-gratuite/">Vinabox, « où s'arrête le gratuit ? »</a></li>
+                <li>Revente du vin : <a href="https://www.idealwine.net/les-encheres-idealwine-comment-ca-marche/">les enchères iDealwine</a>, <a href="https://www.lejournalduvin.fr/guides/investir-dans-le-vin/">Le Journal du Vin, investir dans le vin</a></li>
+            </ul>
+            <p>Vivino, Oeni, Viniou et Ploc sont des marques de leurs éditeurs respectifs, sans lien avec WineWhisper.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <nav>
+            <span>WineWhisper</span>
+            <a href="./">Accueil</a>
+            <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_comparatif&amp;mt=8">App Store</a>
+            <a href="tutos.html">Tutos vidéo</a>
+            <a href="pourquoi.html">Pourquoi j'ai fait WineWhisper</a>
+            <a href="privacy.html">Politique de confidentialité</a>
+            <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
+        </nav>
+        <div>© 2026 Thibaud Scarpa</div>
+        <p class="health">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    </div>
+</footer>
+
+<style>
+    /* Lu par VoiceOver, invisible à l'écran. */
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script>
+    // Fait apparaître les blocs au défilement ; sans IntersectionObserver, tout reste visible.
+    (function () {
+        var blocks = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+            blocks.forEach(function (block) { block.classList.add("visible"); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        blocks.forEach(function (block) { observer.observe(block); });
+    })();
+</script>
+</body>
+</html>
