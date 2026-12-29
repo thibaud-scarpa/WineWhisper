@@ -247,6 +247,8 @@
     }
     @media (max-width: 560px) {
         .nav ul { gap: 16px; }
+        /* Quatre liens ne tiennent pas à côté du logo sur un petit iPhone. */
+        .nav ul .optional { display: none; }
         .steps { grid-template-columns: 1fr; }
         section, .film { padding: 64px 0; }
     }
@@ -261,7 +263,8 @@
         <ul>
             <li><a href="./">Accueil</a></li>
             <li><a href="tutos.html" aria-current="page">Tutos</a></li>
-            <li><a href="./#faq">Questions</a></li>
+            <li><a href="pourquoi.html">L'histoire</a></li>
+            <li class="optional"><a href="./#faq">Questions</a></li>
         </ul>
     </div>
 </header>
@@ -428,6 +431,7 @@
             <span>WineWhisper</span>
             <a href="./">Accueil</a>
             <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_tutos&amp;mt=8">App Store</a>
+            <a href="pourquoi.html">Pourquoi j'ai fait WineWhisper</a>
             <a href="privacy.html">Politique de confidentialité</a>
             <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
         </nav>
