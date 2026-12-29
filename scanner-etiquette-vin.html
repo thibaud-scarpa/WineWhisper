@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Scanner une étiquette de vin sur iPhone : la fiche se remplit | WineWhisper</title>
+<meta name="description" content="Photographiez l'étiquette d'un vin : WineWhisper lit le domaine, l'appellation et le millésime, puis remplit cépages, dégustation, accords et garde.">
+<link rel="canonical" href="https://winewhisper.app/scanner-etiquette-vin.html">
+<meta property="og:site_name" content="WineWhisper">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://winewhisper.app/scanner-etiquette-vin.html">
+<meta property="og:title" content="Scannez l'étiquette, la fiche du vin se remplit">
+<meta property="og:description" content="Une photo de l'étiquette, et WineWhisper remplit toute la fiche du vin, même pour un vin confidentiel absent des grandes bases.">
+<meta property="og:image" content="https://winewhisper.app/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WineWhisper, application de cave à vin : l'accueil et la cave en 3D sur iPhone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6738665246">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Scannez l'étiquette, la fiche du vin se remplit",
+    "url": "https://winewhisper.app/scanner-etiquette-vin.html",
+    "inLanguage": "fr",
+    "datePublished": "2026-12-29",
+    "dateModified": "2026-12-29",
+    "image": "https://winewhisper.app/images/c7-scan.jpg",
+    "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" },
+    "about": { "@type": "MobileApplication", "name": "WineWhisper", "operatingSystem": "iOS, iPadOS", "applicationCategory": "LifestyleApplication", "url": "https://winewhisper.app/" }
+}
+</script>
+<link rel="icon" href="favicon.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+    /* Palette et typographie reprises de index.html et comparatif.html. */
+    :root {
+        --text: #2b1a1f;
+        --muted: #6b5a5f;
+        --accent: #731424;
+        --background: #fbf8f6;
+        --surface: #ffffff;
+        --cell: #f3ece9;
+        --line: #e6dcd8;
+        --glow: rgba(115, 20, 36, 0.10);
+        --shadow: 0 30px 60px -30px rgba(60, 20, 30, 0.35);
+        --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+        --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --text: #f2e9eb;
+            --muted: #b8a7ac;
+            --accent: #f5808f;
+            --background: #1c1316;
+            --surface: #251a1e;
+            --cell: #2a1d21;
+            --line: #3d2a30;
+            --glow: rgba(245, 128, 143, 0.10);
+            --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+        }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font: 17px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); }
+    img { max-width: 100%; height: auto; display: block; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Barre de navigation */
+    .nav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        background: color-mix(in srgb, var(--background) 78%, transparent);
+        border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 600; }
+    .brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
+    .nav ul a { color: var(--muted); text-decoration: none; }
+    .nav ul a:hover, .nav ul a[aria-current] { color: var(--text); }
+
+    /* Typographie */
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -0.01em; }
+    h1 { font-size: clamp(2.1em, 5vw, 3.2em); line-height: 1.08; margin: 0 0 18px; }
+    h2 { font-size: clamp(1.6em, 3.4vw, 2.2em); line-height: 1.12; margin: 0 0 14px; }
+    h3 { font-size: 1.15em; margin: 0 0 6px; }
+    h1 em, h2 em { font-style: italic; color: var(--accent); }
+    .eyebrow {
+        font: 600 0.78em/1 var(--sans);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 14px;
+    }
+    .lead { font-size: 1.15em; color: var(--muted); margin: 0; }
+    .center { text-align: center; max-width: 760px; margin: 0 auto; }
+    section { padding: 80px 0; }
+    section.alt { background: var(--cell); }
+
+    /* En-tête : texte et capture côte à côte. */
+    .hero {
+        padding: 72px 0 64px;
+        background:
+            radial-gradient(60% 70% at 85% 30%, var(--glow), transparent 70%),
+            radial-gradient(40% 50% at 10% 90%, var(--glow), transparent 70%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .hero .wrap > * { min-width: 0; }
+
+    /* Fonction : texte et capture, en alternance. */
+    .feature { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .feature + .feature { margin-top: 80px; }
+    .feature.flip > :first-child { order: 2; }
+    .feature > * { min-width: 0; }
+    /* Bloc sans capture : texte centré, points sur trois colonnes. */
+    .feature.solo { grid-template-columns: 1fr; max-width: 960px; margin-left: auto; margin-right: auto; }
+    .feature.solo h3 { text-align: center; }
+    .feature.solo .points { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature p { margin: 0 0 14px; }
+    .points { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+    .points li { padding-left: 16px; border-left: 3px solid var(--line); }
+    .points strong { display: block; font-family: var(--serif); }
+    .points span { color: var(--muted); font-size: 0.95em; }
+    .shot { margin: 0; }
+    .shot figcaption { margin-top: 14px; text-align: center; font: italic 0.92em/1.4 var(--serif); color: var(--muted); }
+    .shot figcaption strong { font-style: normal; color: var(--accent); font-family: var(--sans); font-size: 0.82em; letter-spacing: 0.12em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+
+    /* Cadre d'iPhone, repris de index.html. */
+    .phone {
+        position: relative;
+        width: min(280px, 100%);
+        margin: 0 auto;
+        border-radius: 44px;
+        padding: 10px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .phone .screen { position: relative; width: 100%; aspect-ratio: 1206 / 2622; border-radius: 35px; overflow: hidden; background: var(--cell); }
+    .phone .screen::before {
+        /* Dynamic Island */
+        content: "";
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        width: 32%;
+        height: 24px;
+        transform: translateX(-50%);
+        border-radius: 20px;
+        background: #000;
+        z-index: 2;
+    }
+    .phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* Cadre d'iPad, paysage. */
+    .tablet {
+        border-radius: 28px;
+        padding: 12px;
+        background: linear-gradient(145deg, #3a3034, #151012);
+        box-shadow: var(--shadow), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+    .tablet img { border-radius: 17px; width: 100%; }
+
+    /* Deux captures côte à côte (types de cave). */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 44px; }
+    .pair figure { margin: 0; }
+    .pair figcaption { margin-top: 16px; text-align: center; color: var(--muted); font-size: 0.93em; }
+    .pair figcaption strong { display: block; font-family: var(--serif); color: var(--text); font-size: 1.1em; }
+
+    /* Tutos vidéo : vignettes qui mènent à la page des tutos. */
+    .tutos { list-style: none; padding: 0; margin: 40px auto 0; max-width: 960px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tutos a { display: block; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; height: 100%; }
+    .tutos a:hover { border-color: var(--accent); }
+    .tutos img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+    .tutos span { display: block; padding: 14px 16px; font-family: var(--serif); font-weight: 600; }
+
+    /* Questions */
+    /* Vignette de tuto qui mène à la page des tutos. */
+    .tuto-link { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .tuto-link:hover { border-color: var(--accent); }
+    .faq { max-width: 760px; margin: 40px auto 0; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 16px 4px; }
+    .faq summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+    .faq p { color: var(--muted); margin: 8px 0 0; }
+
+    .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
+    .store-badge img { height: 54px; width: auto; }
+    .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--muted); font-size: 0.88em; text-align: center; }
+    footer nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 14px; }
+    footer .health { font-style: italic; margin-top: 18px; }
+
+    /* Apparition au défilement, seulement si JavaScript tourne et sans réduction des animations. */
+    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 760px) {
+        section, .hero { padding: 60px 0; }
+        .hero .wrap, .feature, .feature.flip { grid-template-columns: 1fr; gap: 32px; }
+        .feature.flip > :first-child { order: 0; }
+        .phone { width: min(240px, 80%); }
+        .pair { gap: 20px; }
+        .tutos, .feature.solo .points { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+        .nav ul { gap: 16px; }
+        /* Le logo ramène déjà à l'accueil. */
+        .nav ul .optional { display: none; }
+    }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add("js");</script>
+
+<header class="nav">
+    <div class="wrap">
+        <a class="brand" href="./"><img src="images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
+        <ul>
+            <li class="optional"><a href="./">Accueil</a></li>
+            <li><a href="pourquoi.html">L'histoire</a></li>
+            <li><a href="comparatif.html">Comparatif</a></li>
+        </ul>
+    </div>
+</header>
+
+<main>
+    <!-- Faits repris de index.html (sections Scan, Données, Grand Cru, FAQ), du tuto 02 et de la capture c7-scan. -->
+    <div class="hero">
+        <div class="wrap">
+            <div class="reveal">
+                <p class="eyebrow">Scan d'étiquette · iPhone et iPad</p>
+                <h1>Scannez l'étiquette, <em>la fiche du vin se remplit</em></h1>
+                <p class="lead">Une photo suffit. WineWhisper lit le domaine, la cuvée, l'appellation et le millésime, puis remplit tout le reste : cépages, profil du vin, notes de dégustation, service, accords et période de garde.</p>
+                <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_scan&amp;mt=8">
+                    <picture>
+                        <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger WineWhisper dans l'App Store">
+                    </picture>
+                </a>
+            </div>
+            <figure class="shot reveal">
+                <div class="phone"><div class="screen">
+                    <img src="images/c7-scan.jpg" width="506" height="1100" fetchpriority="high" alt="Le scan d'une étiquette dans WineWhisper : Château Cantenac Brown 2016, Margaux ; les champs lus sur l'étiquette sont marqués d'un appareil photo, les notes de dégustation et les cépages sont estimés par l'IA">
+                </div></div>
+                <figcaption><strong>Dans WineWhisper</strong>Château Cantenac Brown 2016, fiche remplie en une photo.</figcaption>
+            </figure>
+        </div>
+    </div>
+
+    <!-- Comment ça marche -->
+    <section aria-labelledby="comment">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Comment ça marche</p>
+                <h2 id="comment">De la photo <em>à la fiche complète</em></h2>
+            </div>
+            <div class="feature solo reveal" style="margin-top: 44px;">
+                <div>
+                    <ul class="points">
+                        <li><strong>1. Visez</strong><span>Tenez l'iPhone face à l'étiquette. La technologie Apple Vision la repère : dès qu'un cadre vert l'entoure, la photo se prend seule, redressée.</span></li>
+                        <li><strong>2. L'IA lit</strong><span>Elle déchiffre l'étiquette, puis complète la fiche avec ce qu'elle sait du vin. Une contre-étiquette ? Scannez-la aussi pour affiner la recherche.</span></li>
+                        <li><strong>3. Vous vérifiez</strong><span>Tout reste modifiable avant d'ajouter la bouteille : nom, domaine, appellation, millésime, cépages, garde. Puis le nombre de bouteilles, le prix et la cave.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ce que le scan apporte -->
+    <section class="alt" aria-labelledby="apporte">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Ce qui change</p>
+                <h2 id="apporte">Plus qu'une reconnaissance <em>d'étiquette</em></h2>
+            </div>
+
+            <div class="feature reveal" style="margin-top: 56px;">
+                <div>
+                    <h3>Lu sur l'étiquette, ou estimé : vous savez lequel</h3>
+                    <p>Sur la fiche, ce qui a été lu sur l'étiquette est marqué d'un appareil photo ; ce que l'IA a déduit porte la mention « Estimé par l'IA ». Vous voyez d'un coup d'œil ce qu'il vaut la peine de vérifier.</p>
+                    <p>Si le domaine est déjà dans votre cave, le scan vous le signale, avec le nombre de bouteilles.</p>
+                </div>
+                <figure class="shot">
+                    <div class="phone"><div class="screen">
+                        <img src="images/c8-courbe.jpg" width="506" height="1100" loading="lazy" alt="La course du soleil d'un vin dans WineWhisper : millésime, apogée et fin de garde, réglable millésime par millésime">
+                    </div></div>
+                    <figcaption><strong>Dans WineWhisper</strong>La période de garde, remplie au scan et réglable.</figcaption>
+                </figure>
+            </div>
+
+            <div class="feature flip reveal">
+                <div>
+                    <h3>Sans dépendre d'une base de vins</h3>
+                    <p>Beaucoup d'applications comparent votre photo à une base : très rapide pour un vin connu, plus incertain pour une petite cuvée. WineWhisper lit l'étiquette elle-même. Le vin confidentiel d'un vigneron rencontré en vacances est reconnu comme un grand cru classé.</p>
+                    <p>Et le scan ne sert pas qu'à la fiche : la photo de l'étiquette est posée sur vos bouteilles dans <a href="cave-3d.html">la cave en 3D</a>.</p>
+                </div>
+                <figure class="shot">
+                    <div class="phone"><div class="screen">
+                        <img src="images/c3-bouteille-retrouvee.jpg" width="506" height="1100" loading="lazy" alt="Zoom sur une étagère de la cave 3D : les bouteilles portent la photo de leur étiquette">
+                    </div></div>
+                    <figcaption><strong>Dans WineWhisper</strong>Les étiquettes scannées, sur les bouteilles de la cave 3D.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Étiquette difficile -->
+    <section aria-labelledby="difficile">
+        <div class="wrap">
+            <div class="feature reveal">
+                <div>
+                    <p class="eyebrow">Une étiquette qui résiste</p>
+                    <h2 id="difficile">Médaille, forme découpée, <em>reflet</em></h2>
+                    <p>Quand l'étiquette n'est pas rectangulaire ou se trouve derrière un verre qui brille, la prise automatique ne trouve pas son contour. Touchez le bouton du viseur, en bas à droite, pour la couper, et prenez la photo vous-même.</p>
+                    <p>Placez ensuite les quatre coins sur les bords de l'étiquette, avec la loupe ; un bouton redresse la photo. Le même recadrage vous est proposé pour une photo choisie dans votre photothèque.</p>
+                    <p><a href="tutos.html#tuto-02">Voir le tuto en vidéo</a></p>
+                </div>
+                <figure class="shot">
+                    <a href="tutos.html#tuto-02" class="tuto-link">
+                        <img src="video/tutos/tuto-02-etiquette-recalcitrante.jpg" width="1920" height="1080" loading="lazy" alt="Tuto vidéo : une étiquette qui résiste au scan">
+                    </a>
+                    <figcaption><strong>Tuto vidéo</strong>Une étiquette qui résiste au scan.</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Questions -->
+    <section class="alt" aria-labelledby="questions">
+        <div class="wrap">
+            <div class="center reveal">
+                <p class="eyebrow">Bon à savoir</p>
+                <h2 id="questions">Questions sur le scan</h2>
+            </div>
+            <div class="faq reveal">
+                <details>
+                    <summary>Combien de scans sont gratuits ?</summary>
+                    <p>Dix scans sont offerts, et un scan raté n'est pas décompté. Ensuite, la saisie manuelle reste possible sans limite, avec tous les champs : cépages, garde, prix. Grand Cru rend les scans illimités.</p>
+                </details>
+                <details>
+                    <summary>Comment réussir son scan ?</summary>
+                    <p>Une étiquette bien éclairée, sans reflet, l'iPhone bien en face. Attendez le cadre vert : la photo se prend seule.</p>
+                </details>
+                <details>
+                    <summary>Et si l'IA se trompe ?</summary>
+                    <p>Tout reste modifiable, avant et après l'ajout de la bouteille. Et si le millésime n'a pas pu être lu, l'app vous le demande avant de remplir la fiche, car la garde en dépend.</p>
+                </details>
+                <details>
+                    <summary>Où partent mes photos ?</summary>
+                    <p>La lecture de l'étiquette passe par OpenAI, seulement après votre accord, révocable à tout moment. Vos prix et vos quantités ne sont jamais envoyés, et il n'y a pas de compte à créer. <a href="privacy.html">Lire la politique de confidentialité</a>.</p>
+                </details>
+                <details>
+                    <summary>Faut-il une connexion ?</summary>
+                    <p>Oui, pour le scan. Votre cave, la 3D et les fiches restent disponibles sans connexion.</p>
+                </details>
+            </div>
+            <p class="center reveal">
+                <a class="store-badge" href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_scan&amp;mt=8">
+                    <picture>
+                        <source srcset="images/app-store-badge-blanc.svg" media="(prefers-color-scheme: dark)">
+                        <img src="images/app-store-badge-noir.svg" width="171" height="54" alt="Télécharger WineWhisper dans l'App Store" loading="lazy">
+                    </picture>
+                </a>
+            </p>
+            <p class="center" style="margin-top: 12px; color: var(--muted); font-size: 0.9em;">Gratuit, sans compte, sans publicité. iPhone et iPad, iOS et iPadOS 26.1 et plus.</p>
+            <p class="related reveal">Vous hésitez entre plusieurs applications ? Lisez <a href="comparatif.html">notre comparatif honnête</a>.</p>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <nav>
+            <span>WineWhisper</span>
+            <a href="./">Accueil</a>
+            <a href="https://apps.apple.com/app/apple-store/id6738665246?pt=126819276&amp;ct=site_scan&amp;mt=8">App Store</a>
+            <a href="cave-3d.html">La cave en 3D</a>
+            <a href="tutos.html">Tutos vidéo</a>
+            <a href="pourquoi.html">Pourquoi j'ai fait WineWhisper</a>
+            <a href="comparatif.html">Comparatif des apps de cave</a>
+            <a href="privacy.html">Politique de confidentialité</a>
+            <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
+        </nav>
+        <div>© 2026 Thibaud Scarpa</div>
+        <p class="health">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+    </div>
+</footer>
+
+<script>
+    // Fait apparaître les blocs au défilement ; sans IntersectionObserver, tout reste visible.
+    (function () {
+        var blocks = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+            blocks.forEach(function (block) { block.classList.add("visible"); });
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: "0px 0px -10% 0px" });
+        blocks.forEach(function (block) { observer.observe(block); });
+    })();
+</script>
+</body>
+</html>
