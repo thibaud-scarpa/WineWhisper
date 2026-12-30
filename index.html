@@ -122,7 +122,7 @@
     .nav ul { display: flex; gap: 22px; list-style: none; margin: 0 0 0 auto; padding: 0; font-size: 0.88em; }
     .nav ul a { color: var(--muted); text-decoration: none; }
     .nav ul a:hover { color: var(--text); }
-    /* Neuf liens ne tiennent pas sur un iPad en portrait : les sections de la page restent accessibles en défilant. */
+    /* Sept liens au plus ; sur un iPad en portrait, Scan et Grand Cru s'effacent (sections accessibles en défilant). L'histoire, la prise en main et les questions sont dans le pied de page. */
     @media (max-width: 1060px) { .nav ul .optional { display: none; } }
     @media (max-width: 720px) { .nav ul { display: none; } }
 
@@ -451,13 +451,11 @@
         <ul>
             <li><a href="#cave">Cave 3D</a></li>
             <li><a href="#sommelier">Sommelier</a></li>
-            <li><a href="#scan">Scan</a></li>
+            <li class="optional"><a href="#scan">Scan</a></li>
+            <li><a href="accords/">Accords</a></li>
             <li class="optional"><a href="#grand-cru">Grand Cru</a></li>
-            <li class="optional"><a href="#prise-en-main">Prise en main</a></li>
             <li><a href="tutos.html">Tutos</a></li>
-            <li><a href="pourquoi.html">L'histoire</a></li>
             <li><a href="comparatif.html">Comparatif</a></li>
-            <li><a href="#faq">Questions</a></li>
         </ul>
     </div>
 </header>
@@ -947,6 +945,8 @@
             <a href="cave-3d.html">La cave en 3D</a>
             <a href="scanner-etiquette-vin.html">Scanner une étiquette</a>
             <a href="accords/">Accords mets et vins</a>
+            <a href="#prise-en-main">Prise en main</a>
+            <a href="#faq">Questions fréquentes</a>
             <a href="privacy.html">Politique de confidentialité</a>
             <a href="mailto:winewhisperhome@gmail.com">winewhisperhome@gmail.com</a>
         </nav>
