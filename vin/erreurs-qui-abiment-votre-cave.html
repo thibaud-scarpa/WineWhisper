@@ -30,7 +30,7 @@
     "inLanguage": "fr",
     "datePublished": "2026-11-13",
     "dateModified": "2026-12-30",
-    "image": "https://winewhisper.app/images/vin/erreurs-lumiere.jpg",
+    "image": "https://winewhisper.app/images/partage.jpg",
     "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" },
     "publisher": { "@type": "Organization", "name": "WineWhisper", "url": "https://winewhisper.app/" }
 },
@@ -243,6 +243,89 @@
     .articles time { font-size: 0.8em; color: var(--muted); }
     .family + .family { margin-top: 48px; }
     .family h2 { font-size: 1.4em; }
+    /* Visuels du blog : figures en HTML, aux couleurs du site. */
+    .viz { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 28px 0 32px; }
+    .viz > figcaption { margin: 0 0 18px; }
+    .viz > figcaption strong { display: block; font-family: var(--serif); font-size: 1.15em; line-height: 1.3; }
+    .viz > figcaption span { display: block; color: var(--muted); font-size: 0.88em; margin-top: 4px; }
+    .viz .src { margin: 14px 0 0; font-size: 0.8em; color: var(--muted); }
+    /* Barres proportionnelles */
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; align-items: center; }
+    .bar-row b { font-weight: 600; font-size: 0.95em; }
+    .bar-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .bar-track { position: relative; height: 26px; border-radius: 8px; background: var(--cell); }
+    .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 8px; background: var(--accent); }
+    .bar-fill.soft { opacity: 0.45; }
+    .bar-value { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.8em; font-weight: 600; white-space: nowrap; padding: 0 8px; }
+    /* Fourchettes (température, sucre) */
+    .range-row { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; align-items: center; }
+    .range-row + .range-row { margin-top: 10px; }
+    .range-row b { font-weight: 600; font-size: 0.95em; }
+    .range-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .range-row.trap b, .range-row.trap small { color: var(--accent); }
+    .range-track { position: relative; height: 28px; border-radius: 8px; background: var(--cell); }
+    .range-fill { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+    .range-fill.fade { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+    .range-label { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.78em; font-weight: 600; white-space: nowrap; }
+    .axis { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; margin-top: 8px; }
+    .axis div { position: relative; height: 16px; font-size: 0.75em; color: var(--muted); }
+    .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .axis div span:first-child { transform: none; }
+    .axis div span:last-child { transform: translateX(-100%); }
+    /* Échelle en marches */
+    .ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ladder li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--cell); margin: 0; }
+    .ladder .tag { display: inline-block; text-align: center; padding: 6px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+    .ladder li > span:last-child { font-size: 0.95em; }
+    .t1 { background: #9b8a8f; } .t2 { background: #b97a85; } .t3 { background: #96404f; } .t4 { background: #731424; }
+    @media (prefers-color-scheme: dark) { .t4 { background: #b3394d; } .t3 { background: #8a3a48; } }
+    /* Deux colonnes */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col { padding: 16px 18px; border-radius: 16px; background: var(--cell); }
+    .col h3 { margin: 0 0 10px; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-family: var(--sans); }
+    .col ul { list-style: none; padding: 0; margin: 0; }
+    .col li { margin: 0 0 8px; padding-left: 16px; position: relative; font-size: 0.95em; }
+    .col li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .col.quiet li::before { background: var(--muted); }
+    /* Trois catégories */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tier { padding: 16px; border-radius: 16px; background: var(--cell); }
+    .tier strong { display: block; font-family: var(--serif); font-size: 1.2em; }
+    .tier p { margin: 8px 0 0; font-size: 0.88em; color: var(--muted); }
+    .dots { display: flex; gap: 5px; margin-top: 10px; align-items: center; font-size: 0.75em; color: var(--muted); }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    /* Étiquette annotée */
+    .label-demo { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; gap: 22px; align-items: center; }
+    .label-card { background: #f7f0e3; color: #2b1a1f; border-radius: 6px; padding: 26px 22px; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-family: var(--serif); border: 1px solid #e2d6c0; }
+    .label-card div { position: relative; margin: 10px 0; }
+    .label-card .l-name { font-size: 1.45em; line-height: 1.15; }
+    .label-card .l-small { font-family: var(--sans); font-size: 0.72em; letter-spacing: 0.04em; color: #5b4a4f; }
+    .label-card .l-mono { font-family: var(--sans); font-size: 0.75em; letter-spacing: 0.3em; text-transform: uppercase; }
+    .label-card .l-app { font-size: 0.95em; font-style: italic; }
+    .label-card .l-year { font-size: 1.3em; letter-spacing: 0.1em; }
+    .pin { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #731424; color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; vertical-align: middle; margin-right: 6px; }
+    .label-legend { list-style: none; padding: 0; margin: 0; }
+    .label-legend li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 0.95em; }
+    .label-legend .pin { flex: none; margin: 1px 0 0; }
+    /* Morceaux de sucre */
+    .cubes-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; }
+    .cubes-row + .cubes-row { margin-top: 12px; }
+    .cubes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .cubes i { width: 20px; height: 20px; border-radius: 4px; background: var(--cell); border: 1.5px solid var(--accent); }
+    .cubes i.on { background: var(--accent); }
+    .cubes i.half { background: linear-gradient(to right, var(--accent) 50%, var(--cell) 50%); }
+    .cubes em { font-style: normal; font-size: 0.88em; color: var(--muted); margin-left: 6px; }
+    /* Course du soleil */
+    .arc { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+    @media (max-width: 720px) {
+        .cols, .tiers, .label-demo { grid-template-columns: 1fr; }
+        .ladder li { grid-template-columns: 1fr; gap: 6px; }
+        .ladder .tag { justify-self: start; }
+        .bar-row, .range-row, .axis { grid-template-columns: 1fr; gap: 4px; }
+        .axis > div:first-child { display: none; }
+    }
     .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
     .store-badge img { height: 54px; width: auto; }
     .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
@@ -281,7 +364,7 @@
         <a class="brand" href="../"><img src="../images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
         <ul>
             <li class="optional"><a href="../">Accueil</a></li>
-            <li><a href="./">Le vin</a></li>
+            <li><a href="./">Blog</a></li>
             <li><a href="../accords/">Accords</a></li>
             <li class="optional"><a href="../comparatif.html">Comparatif</a></li>
         </ul>
@@ -313,9 +396,13 @@
 
                 <h2 id="lumiere">2. Vos bouteilles voient-elles la lumière&nbsp;?</h2>
                 <p>La lumière, naturelle ou artificielle, réchauffe le vin et le vieillit. Elle peut aussi lui donner un défaut qu'on appelle le goût de lumière : des odeurs de chou cuit ou de serpillière, qui ne partent plus. Les blancs et les effervescents y sont les plus sensibles. Lors d'un essai mené en Champagne, le défaut est apparu après quinze jours dans une bouteille transparente, deux mois dans une verte et trois mois dans une brune.</p>
-                <figure class="slide">
-                    <img src="../images/vin/erreurs-lumiere.jpg" width="720" height="900" loading="lazy" alt="Erreur n° 2 : laisser les bouteilles à la lumière. Le bon réflexe : le noir complet, une porte traitée anti-UV, l'éclairage éteint.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <figure class="viz">
+                    <figcaption><strong>Le goût de lumière, selon la bouteille</strong><span>Délai avant l'apparition du défaut, lors d'un essai mené en Champagne</span></figcaption>
+                    <div class="bars">
+                    <div class="bar-row"><div><b>Verre transparent</b></div><div class="bar-track"><div class="bar-fill" style="width: 13.9%;"></div><span class="bar-value" style="left: 13.88888888888889%;">15 jours</span></div></div>
+                    <div class="bar-row"><div><b>Verre vert</b></div><div class="bar-track"><div class="bar-fill" style="width: 55.6%;"></div><span class="bar-value" style="right: calc(44.44444444444444% ); color: #fff;">2 mois</span></div></div>
+                    <div class="bar-row"><div><b>Verre brun</b></div><div class="bar-track"><div class="bar-fill" style="width: 83.3%;"></div><span class="bar-value" style="right: calc(16.66666666666667% ); color: #fff;">3 mois</span></div></div>
+                    </div>
                 </figure>
                 <p class="note"><strong>Le bon réflexe :</strong> le noir complet. Dans une cave électrique vitrée, une porte traitée contre les UV, et l'éclairage intérieur éteint quand on ne s'en sert pas.</p>
 
@@ -330,9 +417,20 @@
 
                 <h2 id="apogee">5. Quand avez-vous regardé l'apogée de vos vins&nbsp;?</h2>
                 <p>C'est l'erreur la plus courante, et elle ne laisse aucune trace sur la bouteille. On garde un vin « pour une grande occasion », l'occasion tarde, et le jour où on l'ouvre, il a passé son meilleur moment. Beaucoup de vins sont faits pour être bus jeunes : la plupart des rosés et des petits blancs ne gagnent rien à attendre, et quelques mois peuvent suffire à les fatiguer.</p>
-                <figure class="slide">
-                    <img src="../images/vin/erreurs-apogee.jpg" width="720" height="900" loading="lazy" alt="Erreur n° 5 : oublier l'apogée. Le bon réflexe : noter pour chaque vin quand l'ouvrir, et faire le tour de sa cave une fois par an.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <figure class="viz">
+                    <figcaption><strong>La vie d'une bouteille</strong><span>Le vin monte vers son apogée, puis redescend. L'oublier, c'est l'ouvrir trop tard.</span></figcaption>
+                    <svg class="arc" viewBox="0 0 340 170" role="img" aria-label="Une courbe en arc : jeunesse, apogée au sommet, puis déclin. Une bouteille gardée trop longtemps est ouverte dans la descente.">
+                        <path d="M 30 140 Q 170 -10 310 140" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+                        <path d="M 30 140 Q 100 60 170 65" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" opacity="0.55"/>
+                        <circle cx="30" cy="140" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3"/>
+                        <circle cx="170" cy="65" r="8" fill="var(--accent)"/>
+                        <circle cx="262" cy="96" r="7" fill="var(--surface)" stroke="var(--muted)" stroke-width="3" stroke-dasharray="3 2"/>
+                        <text x="30" y="164" text-anchor="middle" font-size="12" fill="currentColor">Jeunesse</text>
+                        <text x="170" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Apogée</text>
+                        <text x="310" y="164" text-anchor="middle" font-size="12" fill="currentColor">Déclin</text>
+                        <text x="262" y="124" text-anchor="middle" font-size="11" fill="var(--muted)">« pour une grande</text>
+                        <text x="262" y="138" text-anchor="middle" font-size="11" fill="var(--muted)">occasion »</text>
+                    </svg>
                 </figure>
                 <p class="note"><strong>Le bon réflexe :</strong> noter pour chaque vin quand l'ouvrir, et faire le tour de sa cave une fois par an. Pour savoir lesquels attendre, lisez <a href="quels-vins-se-gardent.html">quels vins se gardent vraiment</a>.</p>
             </div>

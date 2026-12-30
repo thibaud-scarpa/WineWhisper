@@ -30,7 +30,7 @@
     "inLanguage": "fr",
     "datePublished": "2026-12-05",
     "dateModified": "2026-12-30",
-    "image": "https://winewhisper.app/images/vin/garde-ce-qui-change.jpg",
+    "image": "https://winewhisper.app/images/partage.jpg",
     "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" },
     "publisher": { "@type": "Organization", "name": "WineWhisper", "url": "https://winewhisper.app/" }
 },
@@ -243,6 +243,89 @@
     .articles time { font-size: 0.8em; color: var(--muted); }
     .family + .family { margin-top: 48px; }
     .family h2 { font-size: 1.4em; }
+    /* Visuels du blog : figures en HTML, aux couleurs du site. */
+    .viz { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 28px 0 32px; }
+    .viz > figcaption { margin: 0 0 18px; }
+    .viz > figcaption strong { display: block; font-family: var(--serif); font-size: 1.15em; line-height: 1.3; }
+    .viz > figcaption span { display: block; color: var(--muted); font-size: 0.88em; margin-top: 4px; }
+    .viz .src { margin: 14px 0 0; font-size: 0.8em; color: var(--muted); }
+    /* Barres proportionnelles */
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; align-items: center; }
+    .bar-row b { font-weight: 600; font-size: 0.95em; }
+    .bar-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .bar-track { position: relative; height: 26px; border-radius: 8px; background: var(--cell); }
+    .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 8px; background: var(--accent); }
+    .bar-fill.soft { opacity: 0.45; }
+    .bar-value { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.8em; font-weight: 600; white-space: nowrap; padding: 0 8px; }
+    /* Fourchettes (température, sucre) */
+    .range-row { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; align-items: center; }
+    .range-row + .range-row { margin-top: 10px; }
+    .range-row b { font-weight: 600; font-size: 0.95em; }
+    .range-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .range-row.trap b, .range-row.trap small { color: var(--accent); }
+    .range-track { position: relative; height: 28px; border-radius: 8px; background: var(--cell); }
+    .range-fill { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+    .range-fill.fade { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+    .range-label { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.78em; font-weight: 600; white-space: nowrap; }
+    .axis { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; margin-top: 8px; }
+    .axis div { position: relative; height: 16px; font-size: 0.75em; color: var(--muted); }
+    .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .axis div span:first-child { transform: none; }
+    .axis div span:last-child { transform: translateX(-100%); }
+    /* Échelle en marches */
+    .ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ladder li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--cell); margin: 0; }
+    .ladder .tag { display: inline-block; text-align: center; padding: 6px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+    .ladder li > span:last-child { font-size: 0.95em; }
+    .t1 { background: #9b8a8f; } .t2 { background: #b97a85; } .t3 { background: #96404f; } .t4 { background: #731424; }
+    @media (prefers-color-scheme: dark) { .t4 { background: #b3394d; } .t3 { background: #8a3a48; } }
+    /* Deux colonnes */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col { padding: 16px 18px; border-radius: 16px; background: var(--cell); }
+    .col h3 { margin: 0 0 10px; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-family: var(--sans); }
+    .col ul { list-style: none; padding: 0; margin: 0; }
+    .col li { margin: 0 0 8px; padding-left: 16px; position: relative; font-size: 0.95em; }
+    .col li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .col.quiet li::before { background: var(--muted); }
+    /* Trois catégories */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tier { padding: 16px; border-radius: 16px; background: var(--cell); }
+    .tier strong { display: block; font-family: var(--serif); font-size: 1.2em; }
+    .tier p { margin: 8px 0 0; font-size: 0.88em; color: var(--muted); }
+    .dots { display: flex; gap: 5px; margin-top: 10px; align-items: center; font-size: 0.75em; color: var(--muted); }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    /* Étiquette annotée */
+    .label-demo { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; gap: 22px; align-items: center; }
+    .label-card { background: #f7f0e3; color: #2b1a1f; border-radius: 6px; padding: 26px 22px; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-family: var(--serif); border: 1px solid #e2d6c0; }
+    .label-card div { position: relative; margin: 10px 0; }
+    .label-card .l-name { font-size: 1.45em; line-height: 1.15; }
+    .label-card .l-small { font-family: var(--sans); font-size: 0.72em; letter-spacing: 0.04em; color: #5b4a4f; }
+    .label-card .l-mono { font-family: var(--sans); font-size: 0.75em; letter-spacing: 0.3em; text-transform: uppercase; }
+    .label-card .l-app { font-size: 0.95em; font-style: italic; }
+    .label-card .l-year { font-size: 1.3em; letter-spacing: 0.1em; }
+    .pin { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #731424; color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; vertical-align: middle; margin-right: 6px; }
+    .label-legend { list-style: none; padding: 0; margin: 0; }
+    .label-legend li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 0.95em; }
+    .label-legend .pin { flex: none; margin: 1px 0 0; }
+    /* Morceaux de sucre */
+    .cubes-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; }
+    .cubes-row + .cubes-row { margin-top: 12px; }
+    .cubes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .cubes i { width: 20px; height: 20px; border-radius: 4px; background: var(--cell); border: 1.5px solid var(--accent); }
+    .cubes i.on { background: var(--accent); }
+    .cubes i.half { background: linear-gradient(to right, var(--accent) 50%, var(--cell) 50%); }
+    .cubes em { font-style: normal; font-size: 0.88em; color: var(--muted); margin-left: 6px; }
+    /* Course du soleil */
+    .arc { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+    @media (max-width: 720px) {
+        .cols, .tiers, .label-demo { grid-template-columns: 1fr; }
+        .ladder li { grid-template-columns: 1fr; gap: 6px; }
+        .ladder .tag { justify-self: start; }
+        .bar-row, .range-row, .axis { grid-template-columns: 1fr; gap: 4px; }
+        .axis > div:first-child { display: none; }
+    }
     .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
     .store-badge img { height: 54px; width: auto; }
     .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
@@ -281,7 +364,7 @@
         <a class="brand" href="../"><img src="../images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
         <ul>
             <li class="optional"><a href="../">Accueil</a></li>
-            <li><a href="./">Le vin</a></li>
+            <li><a href="./">Blog</a></li>
             <li><a href="../accords/">Accords</a></li>
             <li class="optional"><a href="../comparatif.html">Comparatif</a></li>
         </ul>
@@ -310,15 +393,10 @@
                 <p>Souvent, la cave n'y est pour rien : ce vin était fait pour être bu jeune. Pour savoir lesquels attendre, il faut d'abord savoir ce que les années changent dans une bouteille.</p>
 
                 <h2 id="annees">Que changent les années dans la bouteille&nbsp;?</h2>
-                <p>Certaines choses évoluent :</p>
-                <ul>
-                    <li><strong>Le fruit</strong> : le fruit frais tourne au fruit sec, puis viennent le cuir et le sous-bois chez les rouges, le miel et le grillé chez les blancs.</li>
-                    <li><strong>Les tanins</strong> : ils s'assouplissent.</li>
-                </ul>
-                <p>D'autres ne bougent presque pas : l'acidité et l'alcool. Un vin de garde a donc, dès le départ, de quoi tenir pendant que son fruit s'efface.</p>
-                <figure class="slide">
-                    <img src="../images/vin/garde-ce-qui-change.jpg" width="720" height="900" loading="lazy" alt="Ce que les années changent : le fruit frais tourne au fruit sec, au cuir et au sous-bois, ou au miel et au grillé ; les tanins s'assouplissent. L'acidité et l'alcool ne bougent presque pas.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <p>Certaines choses évoluent, d'autres ne bougent presque pas. Un vin de garde a donc, dès le départ, de quoi tenir pendant que son fruit s'efface.</p>
+                <figure class="viz">
+                    <figcaption><strong>Ce que les années changent</strong></figcaption>
+                    <div class="cols"><div class="col"><h3>Ça évolue</h3><ul><li>Le fruit frais tourne au fruit sec</li><li>Rouges : cuir, sous-bois</li><li>Blancs : miel, grillé</li><li>Les tanins s'assouplissent</li></ul></div><div class="col quiet"><h3>Ça ne bouge presque pas</h3><ul><li>L'acidité</li><li>L'alcool</li></ul></div></div>
                 </figure>
 
                 <h2 id="acidite">Premier signe : l'acidité</h2>
@@ -333,20 +411,10 @@
                 <p>Du goût, beaucoup, et qui reste longtemps après la gorgée. La finale d'un vin simple dure quelques secondes ; celle d'un grand vin, plus d'une minute. Un vin dilué n'a rien en réserve : les années ne lui apporteront rien.</p>
 
                 <h2 id="surprises">Quels vins surprennent en cave&nbsp;?</h2>
-                <p>Certains se gardent mieux qu'on ne le croit :</p>
-                <ul>
-                    <li><strong>Morgon et Moulin-à-Vent</strong>, deux crus du Beaujolais, qui gagnent à vieillir.</li>
-                    <li><strong>Le Tavel</strong>, un rosé qui se garde.</li>
-                    <li><strong>Le riesling</strong>, l'un des blancs les plus longs à vieillir.</li>
-                </ul>
-                <p>D'autres sont à ouvrir sans tarder :</p>
-                <ul>
-                    <li><strong>La plupart des rosés et des petits blancs</strong>, que quelques mois peuvent déjà fatiguer.</li>
-                    <li><strong>Le porto tawny 20 ans</strong> : vieilli avant d'être vendu, il ne gagne plus rien en bouteille.</li>
-                </ul>
-                <figure class="slide">
-                    <img src="../images/vin/garde-surprises.jpg" width="720" height="900" loading="lazy" alt="Les surprises de la cave : Morgon, Moulin-à-Vent, Tavel et riesling se gardent mieux qu'on ne le croit ; la plupart des rosés et des petits blancs, et le porto tawny 20 ans, sont à ouvrir sans tarder.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <p>Certains vins se gardent mieux qu'on ne le croit : Morgon et Moulin-à-Vent, deux crus du Beaujolais, gagnent à vieillir ; le Tavel est un rosé qui se garde ; le riesling est l'un des blancs les plus longs à vieillir. À l'inverse, quelques mois peuvent suffire à fatiguer la plupart des rosés et des petits blancs, et le porto tawny 20 ans, vieilli avant d'être vendu, ne gagne plus rien en bouteille.</p>
+                <figure class="viz">
+                    <figcaption><strong>Les surprises de la cave</strong></figcaption>
+                    <div class="cols"><div class="col"><h3>Se gardent mieux qu'on ne le croit</h3><ul><li>Morgon et Moulin-à-Vent, crus du Beaujolais</li><li>Le Tavel, un rosé</li><li>Le riesling</li></ul></div><div class="col quiet"><h3>À ouvrir sans tarder</h3><ul><li>La plupart des rosés</li><li>Les petits blancs</li><li>Le porto tawny 20 ans</li></ul></div></div>
                 </figure>
 
                 <h2 id="cave">Et la cave, dans tout ça&nbsp;?</h2>

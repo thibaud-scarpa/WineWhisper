@@ -30,7 +30,7 @@
     "inLanguage": "fr",
     "datePublished": "2026-11-30",
     "dateModified": "2026-12-30",
-    "image": "https://winewhisper.app/images/vin/sans-cave-ou-ranger.jpg",
+    "image": "https://winewhisper.app/images/partage.jpg",
     "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" },
     "publisher": { "@type": "Organization", "name": "WineWhisper", "url": "https://winewhisper.app/" }
 },
@@ -243,6 +243,89 @@
     .articles time { font-size: 0.8em; color: var(--muted); }
     .family + .family { margin-top: 48px; }
     .family h2 { font-size: 1.4em; }
+    /* Visuels du blog : figures en HTML, aux couleurs du site. */
+    .viz { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 28px 0 32px; }
+    .viz > figcaption { margin: 0 0 18px; }
+    .viz > figcaption strong { display: block; font-family: var(--serif); font-size: 1.15em; line-height: 1.3; }
+    .viz > figcaption span { display: block; color: var(--muted); font-size: 0.88em; margin-top: 4px; }
+    .viz .src { margin: 14px 0 0; font-size: 0.8em; color: var(--muted); }
+    /* Barres proportionnelles */
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; align-items: center; }
+    .bar-row b { font-weight: 600; font-size: 0.95em; }
+    .bar-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .bar-track { position: relative; height: 26px; border-radius: 8px; background: var(--cell); }
+    .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 8px; background: var(--accent); }
+    .bar-fill.soft { opacity: 0.45; }
+    .bar-value { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.8em; font-weight: 600; white-space: nowrap; padding: 0 8px; }
+    /* Fourchettes (température, sucre) */
+    .range-row { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; align-items: center; }
+    .range-row + .range-row { margin-top: 10px; }
+    .range-row b { font-weight: 600; font-size: 0.95em; }
+    .range-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .range-row.trap b, .range-row.trap small { color: var(--accent); }
+    .range-track { position: relative; height: 28px; border-radius: 8px; background: var(--cell); }
+    .range-fill { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+    .range-fill.fade { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+    .range-label { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.78em; font-weight: 600; white-space: nowrap; }
+    .axis { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; margin-top: 8px; }
+    .axis div { position: relative; height: 16px; font-size: 0.75em; color: var(--muted); }
+    .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .axis div span:first-child { transform: none; }
+    .axis div span:last-child { transform: translateX(-100%); }
+    /* Échelle en marches */
+    .ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ladder li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--cell); margin: 0; }
+    .ladder .tag { display: inline-block; text-align: center; padding: 6px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+    .ladder li > span:last-child { font-size: 0.95em; }
+    .t1 { background: #9b8a8f; } .t2 { background: #b97a85; } .t3 { background: #96404f; } .t4 { background: #731424; }
+    @media (prefers-color-scheme: dark) { .t4 { background: #b3394d; } .t3 { background: #8a3a48; } }
+    /* Deux colonnes */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col { padding: 16px 18px; border-radius: 16px; background: var(--cell); }
+    .col h3 { margin: 0 0 10px; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-family: var(--sans); }
+    .col ul { list-style: none; padding: 0; margin: 0; }
+    .col li { margin: 0 0 8px; padding-left: 16px; position: relative; font-size: 0.95em; }
+    .col li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .col.quiet li::before { background: var(--muted); }
+    /* Trois catégories */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tier { padding: 16px; border-radius: 16px; background: var(--cell); }
+    .tier strong { display: block; font-family: var(--serif); font-size: 1.2em; }
+    .tier p { margin: 8px 0 0; font-size: 0.88em; color: var(--muted); }
+    .dots { display: flex; gap: 5px; margin-top: 10px; align-items: center; font-size: 0.75em; color: var(--muted); }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    /* Étiquette annotée */
+    .label-demo { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; gap: 22px; align-items: center; }
+    .label-card { background: #f7f0e3; color: #2b1a1f; border-radius: 6px; padding: 26px 22px; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-family: var(--serif); border: 1px solid #e2d6c0; }
+    .label-card div { position: relative; margin: 10px 0; }
+    .label-card .l-name { font-size: 1.45em; line-height: 1.15; }
+    .label-card .l-small { font-family: var(--sans); font-size: 0.72em; letter-spacing: 0.04em; color: #5b4a4f; }
+    .label-card .l-mono { font-family: var(--sans); font-size: 0.75em; letter-spacing: 0.3em; text-transform: uppercase; }
+    .label-card .l-app { font-size: 0.95em; font-style: italic; }
+    .label-card .l-year { font-size: 1.3em; letter-spacing: 0.1em; }
+    .pin { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #731424; color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; vertical-align: middle; margin-right: 6px; }
+    .label-legend { list-style: none; padding: 0; margin: 0; }
+    .label-legend li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 0.95em; }
+    .label-legend .pin { flex: none; margin: 1px 0 0; }
+    /* Morceaux de sucre */
+    .cubes-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; }
+    .cubes-row + .cubes-row { margin-top: 12px; }
+    .cubes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .cubes i { width: 20px; height: 20px; border-radius: 4px; background: var(--cell); border: 1.5px solid var(--accent); }
+    .cubes i.on { background: var(--accent); }
+    .cubes i.half { background: linear-gradient(to right, var(--accent) 50%, var(--cell) 50%); }
+    .cubes em { font-style: normal; font-size: 0.88em; color: var(--muted); margin-left: 6px; }
+    /* Course du soleil */
+    .arc { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+    @media (max-width: 720px) {
+        .cols, .tiers, .label-demo { grid-template-columns: 1fr; }
+        .ladder li { grid-template-columns: 1fr; gap: 6px; }
+        .ladder .tag { justify-self: start; }
+        .bar-row, .range-row, .axis { grid-template-columns: 1fr; gap: 4px; }
+        .axis > div:first-child { display: none; }
+    }
     .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
     .store-badge img { height: 54px; width: auto; }
     .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
@@ -281,7 +364,7 @@
         <a class="brand" href="../"><img src="../images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
         <ul>
             <li class="optional"><a href="../">Accueil</a></li>
-            <li><a href="./">Le vin</a></li>
+            <li><a href="./">Blog</a></li>
             <li><a href="../accords/">Accords</a></li>
             <li class="optional"><a href="../comparatif.html">Comparatif</a></li>
         </ul>
@@ -317,18 +400,17 @@
                 <p>Peu d'appartements offrent 12 °C toute l'année. Ce n'est pas grave : une température un peu plus haute mais constante abîme moins qu'une pièce fraîche qui varie.</p>
 
                 <h2 id="ou">Où ranger ses bouteilles dans un appartement&nbsp;?</h2>
-                <p>Faites le tour de chez vous, du pire au meilleur :</p>
-                <ul>
-                    <li><strong>Jamais</strong> : la cuisine, le pire endroit de la maison pour le vin, et le dessus du réfrigérateur, chaud et qui vibre.</li>
-                    <li><strong>À éviter</strong> : près d'un radiateur ou d'une fenêtre, à côté de la machine à laver.</li>
-                    <li><strong>Oui</strong> : un placard fermé, dans une chambre ou l'entrée, contre un mur intérieur, à l'abri du soleil et des écarts de l'extérieur.</li>
-                    <li><strong>Mieux</strong> : le bas de ce placard. L'air chaud monte, le bas reste plus frais.</li>
-                </ul>
-                <p>Pour en avoir le cœur net, posez un thermomètre dans le placard une semaine. S'il ne bouge que d'un ou deux degrés, c'est un bon endroit.</p>
-                <figure class="slide">
-                    <img src="../images/vin/sans-cave-ou-ranger.jpg" width="720" height="900" loading="lazy" alt="Chez vous, du pire au meilleur : jamais la cuisine ni le dessus du réfrigérateur ; éviter le radiateur, la fenêtre, la machine à laver ; oui, un placard fermé contre un mur intérieur ; mieux, le bas du placard.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <p>Faites le tour de chez vous, du pire au meilleur.</p>
+                <figure class="viz">
+                    <figcaption><strong>Chez vous, du pire au meilleur</strong></figcaption>
+                    <ol class="ladder">
+                        <li><span class="tag t1">Jamais</span><span>La cuisine, le pire endroit de la maison ; le dessus du réfrigérateur, chaud et qui vibre.</span></li>
+                        <li><span class="tag t2">À éviter</span><span>Près d'un radiateur ou d'une fenêtre, à côté de la machine à laver.</span></li>
+                        <li><span class="tag t3">Oui</span><span>Un placard fermé, dans une chambre ou l'entrée, contre un mur intérieur.</span></li>
+                        <li><span class="tag t4">Mieux</span><span>Le bas de ce placard : l'air chaud monte, le bas reste plus frais.</span></li>
+                    </ol>
                 </figure>
+                <p>Pour en avoir le cœur net, posez un thermomètre dans le placard une semaine. S'il ne bouge que d'un ou deux degrés, c'est un bon endroit.</p>
 
                 <h2 id="couchee">Faut-il coucher les bouteilles&nbsp;?</h2>
                 <p>Oui, si elles sont bouchées en liège. Couchée, la bouteille garde son bouchon humide. Debout pendant des mois, le liège sèche, l'air entre et le vin s'oxyde. Un casier à bouteilles, même petit, règle la question.</p>
@@ -338,15 +420,13 @@
                 <p>Quelques jours, pas des mois. Il est parfait pour rafraîchir une bouteille avant de la servir, ou pour garder une bouteille entamée, rebouchée, quelques jours de plus. Mais pour la garde, non : le bouchon durcit, l'air passe, le vin s'éteint. Les bulles, elles, s'en vont peu à peu.</p>
 
                 <h2 id="combien">Combien de temps un placard garde-t-il le vin&nbsp;?</h2>
-                <p>Bien, mais pas pour toujours :</p>
-                <ul>
-                    <li><strong>Les vins à boire dans l'année</strong> : aucun souci.</li>
-                    <li><strong>Deux ou trois ans</strong> : possible, dans le coin le plus frais et le plus stable.</li>
-                    <li><strong>Une longue garde</strong> : un grand bordeaux à attendre dix ans demande une vraie cave, ou une cave électrique.</li>
-                </ul>
-                <figure class="slide">
-                    <img src="../images/vin/sans-cave-combien-de-temps.jpg" width="720" height="900" loading="lazy" alt="Un placard garde bien, pas pour toujours : dans l'année, aucun souci ; deux ou trois ans, dans le coin le plus frais ; une longue garde demande une cave électrique.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <figure class="viz">
+                    <figcaption><strong>Un placard garde bien, pas pour toujours</strong></figcaption>
+                    <ol class="ladder">
+                        <li><span class="tag t4">Dans l'année</span><span>Aucun souci.</span></li>
+                        <li><span class="tag t3">2 ou 3 ans</span><span>Possible, dans le coin le plus frais et le plus stable.</span></li>
+                        <li><span class="tag t1">Longue garde</span><span>Un grand bordeaux à attendre dix ans demande une vraie cave, ou une cave électrique.</span></li>
+                    </ol>
                 </figure>
                 <p>Pour savoir quelles bouteilles valent la peine d'attendre, lisez <a href="quels-vins-se-gardent.html">quels vins se gardent vraiment</a>.</p>
             </div>

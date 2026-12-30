@@ -30,7 +30,7 @@
     "inLanguage": "fr",
     "datePublished": "2026-12-07",
     "dateModified": "2026-12-30",
-    "image": "https://winewhisper.app/images/vin/bulles-echelle.jpg",
+    "image": "https://winewhisper.app/images/partage.jpg",
     "author": { "@type": "Person", "name": "Thibaud Scarpa", "url": "https://winewhisper.app/pourquoi.html" },
     "publisher": { "@type": "Organization", "name": "WineWhisper", "url": "https://winewhisper.app/" }
 },
@@ -243,6 +243,89 @@
     .articles time { font-size: 0.8em; color: var(--muted); }
     .family + .family { margin-top: 48px; }
     .family h2 { font-size: 1.4em; }
+    /* Visuels du blog : figures en HTML, aux couleurs du site. */
+    .viz { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 22px 24px; margin: 28px 0 32px; }
+    .viz > figcaption { margin: 0 0 18px; }
+    .viz > figcaption strong { display: block; font-family: var(--serif); font-size: 1.15em; line-height: 1.3; }
+    .viz > figcaption span { display: block; color: var(--muted); font-size: 0.88em; margin-top: 4px; }
+    .viz .src { margin: 14px 0 0; font-size: 0.8em; color: var(--muted); }
+    /* Barres proportionnelles */
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: minmax(110px, 34%) 1fr; gap: 12px; align-items: center; }
+    .bar-row b { font-weight: 600; font-size: 0.95em; }
+    .bar-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .bar-track { position: relative; height: 26px; border-radius: 8px; background: var(--cell); }
+    .bar-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 8px; background: var(--accent); }
+    .bar-fill.soft { opacity: 0.45; }
+    .bar-value { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.8em; font-weight: 600; white-space: nowrap; padding: 0 8px; }
+    /* Fourchettes (température, sucre) */
+    .range-row { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; align-items: center; }
+    .range-row + .range-row { margin-top: 10px; }
+    .range-row b { font-weight: 600; font-size: 0.95em; }
+    .range-row small { display: block; color: var(--muted); font-size: 0.8em; }
+    .range-row.trap b, .range-row.trap small { color: var(--accent); }
+    .range-track { position: relative; height: 28px; border-radius: 8px; background: var(--cell); }
+    .range-fill { position: absolute; top: 4px; bottom: 4px; border-radius: 6px; }
+    .range-fill.fade { -webkit-mask-image: linear-gradient(to right, #000 55%, transparent); mask-image: linear-gradient(to right, #000 55%, transparent); }
+    .range-label { position: absolute; top: 50%; transform: translateY(-50%); font-size: 0.78em; font-weight: 600; white-space: nowrap; }
+    .axis { display: grid; grid-template-columns: minmax(120px, 36%) 1fr; gap: 12px; margin-top: 8px; }
+    .axis div { position: relative; height: 16px; font-size: 0.75em; color: var(--muted); }
+    .axis div span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .axis div span:first-child { transform: none; }
+    .axis div span:last-child { transform: translateX(-100%); }
+    /* Échelle en marches */
+    .ladder { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ladder li { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--cell); margin: 0; }
+    .ladder .tag { display: inline-block; text-align: center; padding: 6px 8px; border-radius: 10px; font-size: 0.78em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+    .ladder li > span:last-child { font-size: 0.95em; }
+    .t1 { background: #9b8a8f; } .t2 { background: #b97a85; } .t3 { background: #96404f; } .t4 { background: #731424; }
+    @media (prefers-color-scheme: dark) { .t4 { background: #b3394d; } .t3 { background: #8a3a48; } }
+    /* Deux colonnes */
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .col { padding: 16px 18px; border-radius: 16px; background: var(--cell); }
+    .col h3 { margin: 0 0 10px; font-size: 0.8em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-family: var(--sans); }
+    .col ul { list-style: none; padding: 0; margin: 0; }
+    .col li { margin: 0 0 8px; padding-left: 16px; position: relative; font-size: 0.95em; }
+    .col li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .col.quiet li::before { background: var(--muted); }
+    /* Trois catégories */
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tier { padding: 16px; border-radius: 16px; background: var(--cell); }
+    .tier strong { display: block; font-family: var(--serif); font-size: 1.2em; }
+    .tier p { margin: 8px 0 0; font-size: 0.88em; color: var(--muted); }
+    .dots { display: flex; gap: 5px; margin-top: 10px; align-items: center; font-size: 0.75em; color: var(--muted); }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--accent); }
+    .dots i.on { background: var(--accent); }
+    /* Étiquette annotée */
+    .label-demo { display: grid; grid-template-columns: minmax(220px, 1fr) 1fr; gap: 22px; align-items: center; }
+    .label-card { background: #f7f0e3; color: #2b1a1f; border-radius: 6px; padding: 26px 22px; text-align: center; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18); font-family: var(--serif); border: 1px solid #e2d6c0; }
+    .label-card div { position: relative; margin: 10px 0; }
+    .label-card .l-name { font-size: 1.45em; line-height: 1.15; }
+    .label-card .l-small { font-family: var(--sans); font-size: 0.72em; letter-spacing: 0.04em; color: #5b4a4f; }
+    .label-card .l-mono { font-family: var(--sans); font-size: 0.75em; letter-spacing: 0.3em; text-transform: uppercase; }
+    .label-card .l-app { font-size: 0.95em; font-style: italic; }
+    .label-card .l-year { font-size: 1.3em; letter-spacing: 0.1em; }
+    .pin { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #731424; color: #fff; font-family: var(--sans); font-size: 12px; font-weight: 700; font-style: normal; letter-spacing: 0; vertical-align: middle; margin-right: 6px; }
+    .label-legend { list-style: none; padding: 0; margin: 0; }
+    .label-legend li { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: 0.95em; }
+    .label-legend .pin { flex: none; margin: 1px 0 0; }
+    /* Morceaux de sucre */
+    .cubes-row { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; }
+    .cubes-row + .cubes-row { margin-top: 12px; }
+    .cubes { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .cubes i { width: 20px; height: 20px; border-radius: 4px; background: var(--cell); border: 1.5px solid var(--accent); }
+    .cubes i.on { background: var(--accent); }
+    .cubes i.half { background: linear-gradient(to right, var(--accent) 50%, var(--cell) 50%); }
+    .cubes em { font-style: normal; font-size: 0.88em; color: var(--muted); margin-left: 6px; }
+    /* Course du soleil */
+    .arc { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; color: var(--text); }
+    @media (max-width: 720px) {
+        .cols, .tiers, .label-demo { grid-template-columns: 1fr; }
+        .ladder li { grid-template-columns: 1fr; gap: 6px; }
+        .ladder .tag { justify-self: start; }
+        .bar-row, .range-row, .axis { grid-template-columns: 1fr; gap: 4px; }
+        .axis > div:first-child { display: none; }
+    }
     .store-badge { display: inline-block; line-height: 0; margin-top: 28px; }
     .store-badge img { height: 54px; width: auto; }
     .related { max-width: 760px; margin: 28px auto 0; text-align: center; color: var(--muted); }
@@ -281,7 +364,7 @@
         <a class="brand" href="../"><img src="../images/icon.jpg" alt="" width="512" height="512">WineWhisper</a>
         <ul>
             <li class="optional"><a href="../">Accueil</a></li>
-            <li><a href="./">Le vin</a></li>
+            <li><a href="./">Blog</a></li>
             <li><a href="../accords/">Accords</a></li>
             <li class="optional"><a href="../comparatif.html">Comparatif</a></li>
         </ul>
@@ -317,44 +400,45 @@
                 <p>Pas forcément. Un vin tranquille qui contient moins de 4 grammes de sucre par litre est toujours sec. Pour une bouteille de 75 cl, cela fait moins de 3 grammes : moins qu'un morceau de sucre, qui pèse 5 à 6 grammes, pour toute la bouteille. Et l'acidité masque ce peu de sucre.</p>
 
                 <h2 id="echelle">Du plus sec au plus doux, quels mots pour un vin tranquille&nbsp;?</h2>
-                <p>La réglementation européenne en prévoit quatre, dans cet ordre :</p>
-                <ul>
-                    <li><strong>Sec</strong> : pas de sucre qu'on sente.</li>
-                    <li><strong>Demi-sec</strong> : une pointe de douceur.</li>
-                    <li><strong>Moelleux</strong> : nettement doux.</li>
-                    <li><strong>Doux</strong> : franchement sucré.</li>
-                </ul>
-                <p>Beaucoup de vins n'affichent rien. En Alsace, en revanche, la mention est obligatoire depuis le millésime 2021, sauf pour les crémants.</p>
-                <figure class="slide">
-                    <img src="../images/vin/sec-du-plus-sec-au-plus-doux.jpg" width="720" height="900" loading="lazy" alt="Du plus sec au plus doux : sec, demi-sec, moelleux, doux, décrits par la sensation. En Alsace, la mention est obligatoire depuis le millésime 2021.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <p>La réglementation européenne en prévoit quatre, dans cet ordre.</p>
+                <figure class="viz">
+                    <figcaption><strong>Vins tranquilles : du plus sec au plus doux</strong><span>Les quatre mentions européennes, dans l'ordre</span></figcaption>
+                    <ol class="ladder">
+                        <li><span class="tag t1">Sec</span><span>Pas de sucre qu'on sente.</span></li>
+                        <li><span class="tag t2">Demi-sec</span><span>Une pointe de douceur.</span></li>
+                        <li><span class="tag t3">Moelleux</span><span>Nettement doux.</span></li>
+                        <li><span class="tag t4">Doux</span><span>Franchement sucré.</span></li>
+                    </ol>
                 </figure>
+                <p>Beaucoup de vins n'affichent rien. En Alsace, en revanche, la mention est obligatoire depuis le millésime 2021, sauf pour les crémants.</p>
 
                 <h2 id="bulles">Brut, extra-dry : lequel est le plus sec&nbsp;?</h2>
                 <p>Le brut. C'est le grand piège des étiquettes de bulles : l'extra-dry, malgré son nom, est plus doux que le brut. La règle européenne fixe le brut sous 12 grammes de sucre par litre, l'extra-dry entre 12 et 17.</p>
                 <p>Ce sucre vient du dosage : juste avant de poser le bouchon, on ajoute un peu de sucre au vin. Plus il y en a, plus le vin descend vers le doux. Sans rien ajouter, c'est un brut nature.</p>
 
                 <h2 id="sept">Quelles sont les 7 mentions des effervescents&nbsp;?</h2>
-                <div class="table-scroll"><table class="ref">
-                    <thead><tr><th>Mention</th><th>Ce qu'il faut savoir</th><th>Sucre par litre</th></tr></thead>
-                    <tbody>
-                        <tr><td>Brut nature</td><td>rien d'ajouté au dosage</td><td>moins de 3 g</td></tr>
-                        <tr><td>Extra-brut</td><td></td><td>6 g au plus</td></tr>
-                        <tr><td>Brut</td><td>le plus courant en Champagne</td><td>moins de 12 g</td></tr>
-                        <tr class="trap"><td>Extra-dry</td><td>plus doux que le brut</td><td>12 à 17 g</td></tr>
-                        <tr class="trap"><td>Sec</td><td>plus doux qu'un extra-dry</td><td>17 à 32 g</td></tr>
-                        <tr><td>Demi-sec</td><td></td><td>32 à 50 g</td></tr>
-                        <tr><td>Doux</td><td></td><td>plus de 50 g</td></tr>
-                    </tbody>
-                </table></div>
-                <p>En rose, les deux pièges. Le même mot « sec » désigne donc, sur un vin tranquille, un vin sans sucre qu'on sente, et sur une bouteille de bulles, un vin nettement sucré.</p>
-                <figure class="slide">
-                    <img src="../images/vin/bulles-echelle.jpg" width="720" height="900" loading="lazy" alt="Du plus sec au plus doux, les 7 mentions des effervescents : brut nature, extra-brut, brut, extra-dry, sec, demi-sec, doux, avec leurs grammes de sucre par litre.">
-                    <figcaption>Extrait de notre carrousel sur Instagram, <a href="https://www.instagram.com/winewhisper.app/">@winewhisper.app</a></figcaption>
+                <figure class="viz">
+                    <figcaption><strong>Les 7 mentions des effervescents</strong><span>Sucre par litre, du plus sec au plus doux ; en rose, les deux pièges</span></figcaption>
+                    <div class="range-row"><div><b>Brut nature</b><small>rien d'ajouté</small></div><div class="range-track"><div class="range-fill" style="left: 0.0%; width: 5.0%; background: #c9b9a3;"></div><span class="range-label" style="left: calc(5.0% + 6px);">moins de 3 g</span></div></div>
+                    <div class="range-row"><div><b>Extra-brut</b></div><div class="range-track"><div class="range-fill" style="left: 0.0%; width: 10.0%; background: #d9c08a;"></div><span class="range-label" style="left: calc(10.0% + 6px);">6 g au plus</span></div></div>
+                    <div class="range-row"><div><b>Brut</b><small>le plus courant en Champagne</small></div><div class="range-track"><div class="range-fill" style="left: 0.0%; width: 20.0%; background: #d9b45f;"></div><span class="range-label" style="left: calc(20.0% + 6px);">moins de 12 g</span></div></div>
+                    <div class="range-row trap"><div><b>Extra-dry</b><small>plus doux que le brut</small></div><div class="range-track"><div class="range-fill" style="left: 20.0%; width: 8.3%; background: var(--accent);"></div><span class="range-label" style="left: calc(28.3% + 6px);">12 à 17 g</span></div></div>
+                    <div class="range-row trap"><div><b>Sec</b><small>plus doux qu'un extra-dry</small></div><div class="range-track"><div class="range-fill" style="left: 28.3%; width: 25.0%; background: var(--accent);"></div><span class="range-label" style="left: calc(53.3% + 6px);">17 à 32 g</span></div></div>
+                    <div class="range-row"><div><b>Demi-sec</b></div><div class="range-track"><div class="range-fill" style="left: 53.3%; width: 30.0%; background: #b8862f;"></div><span class="range-label" style="right: calc(46.7% + 6px);">32 à 50 g</span></div></div>
+                    <div class="range-row"><div><b>Doux</b></div><div class="range-track"><div class="range-fill fade" style="left: 83.3%; width: 16.7%; background: #96602a;"></div><span class="range-label" style="right: calc(16.7% + 6px);">plus de 50 g</span></div></div>
+                    <div class="axis" aria-hidden="true"><div></div><div><span style="left: 0.0%;">0 g</span><span style="left: 20.0%;">12 g</span><span style="left: 53.3%;">32 g</span><span style="left: 83.3%;">50 g</span></div></div>
+                    <p class="src">Règle européenne. Une seule mention par bouteille.</p>
                 </figure>
+                <p>Le même mot « sec » désigne donc, sur un vin tranquille, un vin sans sucre qu'on sente, et sur une bouteille de bulles, un vin nettement sucré.</p>
 
                 <h2 id="morceaux">Combien de sucre dans une bouteille de bulles&nbsp;?</h2>
                 <p>En morceaux de sucre de 5 à 6 grammes, pour une bouteille de 75 cl : un brut en contient moins de 2, un demi-sec au moins 4, un doux plus de 6.</p>
+                <figure class="viz">
+                    <figcaption><strong>En morceaux de sucre, pour une bouteille de 75 cl</strong><span>Morceaux de 5 à 6 grammes</span></figcaption>
+                    <div class="cubes-row"><b>Brut</b><div class="cubes"><i class="on"></i><i class="half"></i><em>moins de 2</em></div></div>
+                    <div class="cubes-row"><b>Demi-sec</b><div class="cubes"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><em>au moins 4</em></div></div>
+                    <div class="cubes-row"><b>Doux</b><div class="cubes"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="half"></i><em>plus de 6</em></div></div>
+                </figure>
             </div>
         </div>
     </section>
